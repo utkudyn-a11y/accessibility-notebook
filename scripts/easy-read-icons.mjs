@@ -224,6 +224,45 @@ const ICONS = {
     d.ellipse(28, 74, 18, 13); d.ellipse(66, 66, 18, 13);
     d.line(37, 72, 37, 22); d.line(75, 64, 75, 14); d.line(37, 22, 75, 14, { strokeWidth: 6 });
   },
+  // Added for Notes # 33
+  'n16-walkway': (d) => {
+    // A person standing on a moving walkway, with an arrow showing it moves
+    d.path('M14,70 H86 A7,7 0 0 1 86,84 H14 A7,7 0 0 1 14,70 Z');
+    d.circle(14, 77, 4); d.circle(86, 77, 4);
+    d.fig(34, 14, 5.6, STAND);
+    d.line(54, 48, 84, 48); d.poly([[77, 41], [84, 48], [77, 55]]);
+  },
+  'n17-game': (d) => {
+    // A game controller
+    d.path('M28,30 H72 Q90,30 92,56 Q94,78 80,78 Q72,78 66,66 H34 Q28,78 20,78 Q6,78 8,56 Q10,30 28,30 Z');
+    d.line(20, 50, 36, 50, { strokeWidth: 5 }); d.line(28, 42, 28, 58, { strokeWidth: 5 });
+    d.circle(68, 46, 4); d.circle(78, 56, 4);
+  },
+  'n18-band-aid': (d) => {
+    // A band-aid (plaster), tilted
+    const r = (x, y) => { const a = -Math.PI / 6, cx = 50, cy = 50; return [cx + (x - cx) * Math.cos(a) - (y - cy) * Math.sin(a), cy + (x - cx) * Math.sin(a) + (y - cy) * Math.cos(a)]; };
+    const box = (x1, y1, x2, y2) => d.poly([r(x1, y1), r(x2, y1), r(x2, y2), r(x1, y2), r(x1, y1)]);
+    box(6, 36, 94, 64); box(36, 38, 64, 62);
+    [[18, 44], [24, 56], [76, 44], [82, 56]].forEach(([x, y]) => { const [px, py] = r(x, y); d.dot(px, py, 2.5); });
+  },
+  'n19-chat-app': (d) => {
+    // A screen with chat messages in one column
+    d.rect(14, 8, 72, 84);
+    d.path('M24,20 H64 V36 H34 L28,42 L29,36 H24 Z');
+    d.path('M24,50 H72 V66 H34 L28,72 L29,66 H24 Z');
+    d.line(24, 82, 66, 82, { strokeWidth: 3 });
+  },
+  'n20-up-and-down': (d) => {
+    // A line that goes up high, falls down, then slowly goes up again
+    d.line(10, 10, 10, 90); d.line(10, 90, 92, 90);
+    d.path('M14,82 Q24,80 30,22 Q34,10 40,30 Q48,72 58,70 Q74,66 90,46');
+  },
+  'n21-bigger-text': (d) => {
+    // A small letter A, an arrow, and a big letter A
+    d.poly([[10, 82], [19, 58], [28, 82]]); d.line(14, 74, 24, 74);
+    d.line(34, 70, 48, 70); d.poly([[43, 65], [48, 70], [43, 75]]);
+    d.poly([[52, 88], [72, 14], [92, 88]]); d.line(60, 62, 84, 62);
+  },
 };
 
 const OUT = 'src/assets/easy-read-icons';

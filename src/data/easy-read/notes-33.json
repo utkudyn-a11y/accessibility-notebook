@@ -1,0 +1,459 @@
+{
+  "issue": 33,
+  "intro": [
+    {
+      "icon": "c08",
+      "lines": [
+        "My name is Utku.",
+        "I write the Accessibility Notebook.",
+        "The Accessibility Notebook has news about accessibility."
+      ]
+    },
+    {
+      "icon": "c01",
+      "lines": [
+        "**Accessibility** means everyone can use something.",
+        "This includes disabled people."
+      ]
+    },
+    {
+      "icon": "c10",
+      "lines": [
+        "This page is the Easy Read version of Notebook issue number 33.",
+        "Issue number 33 came out on Sunday 29 November 2026.",
+        "This page tells you the main things in the issue.",
+        "It does not tell you everything."
+      ]
+    },
+    {
+      "icon": "c11",
+      "lines": [
+        "I want to test this page with real readers.",
+        "Please tell me what is easy and what is hard to understand."
+      ],
+      "link": {
+        "href": "/notes/33/#comments",
+        "text": "Tell me what you think"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "walkways",
+      "title": "Moving Walkways Are Gone From A Busy Place In Istanbul",
+      "blocks": [
+        {
+          "icon": "n16",
+          "lines": [
+            "Zincirlikuyu is a very busy place in Istanbul.",
+            "People walk under the road there to get to the metro, the bus and a shopping centre.",
+            "There were **moving walkways** there.",
+            "A moving walkway is a floor that moves and carries you.",
+            "You can find them at airports."
+          ]
+        },
+        {
+          "icon": "c07",
+          "lines": [
+            "But the moving walkways there were always broken.",
+            "Nobody could use them.",
+            "So the city took them away."
+          ]
+        },
+        {
+          "icon": "c08",
+          "lines": [
+            "Now there is more space to walk.",
+            "But some disabled people find it hard to walk far.",
+            "For example, people with **cerebral palsy**.",
+            "Cerebral palsy can make moving and walking hard.",
+            "The moving walkways made life easier for them.",
+            "I think the city should fix things, not take them away."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "game",
+      "title": "A Big New Video Game Has Accessibility Settings",
+      "blocks": [
+        {
+          "icon": "n17",
+          "lines": [
+            "Grand Theft Auto 6 is a new video game.",
+            "The company Rockstar Games made it.",
+            "I have not played it yet.",
+            "I read about it on the Rockstar Games website."
+          ]
+        },
+        {
+          "icon": "c12",
+          "lines": [
+            "The game has settings for accessibility.",
+            "For example:"
+          ],
+          "list": [
+            "You can make the game easier.",
+            "You can change the shadows and the colors, so the picture is easier to see.",
+            "You can turn on **audio description** for the films in the game. Audio description is a voice that tells you what happens on the screen."
+          ]
+        },
+        {
+          "icon": "c16",
+          "lines": [
+            "Audio description can help me too.",
+            "But a **screen reader** cannot read this game.",
+            "A screen reader is a program that reads the screen out loud.",
+            "So many blind people cannot play it."
+          ]
+        },
+        {
+          "source": {
+            "href": "https://support.rockstargames.com/articles/5g5CmDTne3WcpK7nsWsMR8/grand-theft-auto-vi-accessibility-features",
+            "text": "Read the accessibility settings on Rockstar Games"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ministry",
+      "title": "Who Should Be Responsible For Accessible Websites?",
+      "blocks": [
+        {
+          "icon": "n11",
+          "lines": [
+            "A **ministry** is a part of the government.",
+            "Each ministry works on different things.",
+            "In India, the ministry for technology is responsible for accessible websites and apps."
+          ]
+        },
+        {
+          "icon": "c06",
+          "lines": [
+            "So this ministry can do technical work.",
+            "For example:"
+          ],
+          "list": [
+            "It made its own tool that checks websites.",
+            "It made rules for good design.",
+            "It gives a **certificate** when a website or app passes a check. A certificate is a paper that shows this."
+          ]
+        },
+        {
+          "icon": "c07",
+          "lines": [
+            "In Turkey, the ministry for families and social services is responsible.",
+            "Only a small team in this ministry works on accessible websites and apps."
+          ]
+        },
+        {
+          "icon": "c08",
+          "lines": [
+            "I think this makes the work very slow.",
+            "I like the way India does it."
+          ]
+        },
+        {
+          "source": {
+            "href": "https://www.tripurastarnews.com/meity-engages-with-un-special-rapporteur-on-digital-accessibility-and-inclusion-of-persons-with-disabilities/",
+            "text": "Read the original news on Tripura Star News"
+          }
+        },
+        {
+          "vote": {
+            "question": 1,
+            "over": "What do you think?",
+            "ask": "Which ministry should be responsible for accessible websites and apps?",
+            "options": [
+              "A ministry for technology",
+              "A ministry for social services",
+              "Both ministries together"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "usa",
+      "title": "Government Websites In The United States Still Have Problems",
+      "blocks": [
+        {
+          "icon": "c05",
+          "lines": [
+            "The United States has strong laws for accessible websites and apps.",
+            "Government offices must follow these laws."
+          ]
+        },
+        {
+          "icon": "c06",
+          "lines": [
+            "A government office in the United States checked other government offices.",
+            "It found these problems:"
+          ],
+          "list": [
+            "Their rules for accessibility are old.",
+            "They do not always test before something goes online.",
+            "It is hard to tell them about a problem."
+          ]
+        },
+        {
+          "icon": "c11",
+          "lines": [
+            "The office also told 23 government offices about accessibility problems.",
+            "9 of them did not fix the problems."
+          ]
+        },
+        {
+          "icon": "c08",
+          "lines": [
+            "A strong law is not enough.",
+            "People must also follow it."
+          ]
+        },
+        {
+          "source": {
+            "href": "https://www.gao.gov/products/gao-27-107934",
+            "text": "Read the original report"
+          }
+        }
+      ]
+    },
+    {
+      "id": "articles",
+      "title": "3 Articles I Like",
+      "blocks": [
+        {
+          "heading": "Article 1: Fixing Problems With Your Own Tools"
+        },
+        {
+          "icon": "c13",
+          "lines": [
+            "**AI** is a computer program.",
+            "It can answer questions and write computer code.",
+            "Now many disabled people use AI to make their own tools.",
+            "These tools help them use websites and apps that are not accessible.",
+            "This gives them freedom."
+          ]
+        },
+        {
+          "icon": "n18",
+          "lines": [
+            "Eric Eggert wrote an article about these tools.",
+            "He calls them **band-aids**.",
+            "A band-aid covers a cut.",
+            "But it does not stop the cut from happening."
+          ]
+        },
+        {
+          "icon": "c07",
+          "lines": [
+            "These tools can be a problem:"
+          ],
+          "list": [
+            "Disabled people do the work, not the companies.",
+            "AI may cost more money in the future.",
+            "So disabled people may pay more than other people."
+          ]
+        },
+        {
+          "icon": "c08",
+          "lines": [
+            "Every website and app must be accessible from the start."
+          ]
+        },
+        {
+          "source": {
+            "href": "https://yatil.net/blog/band-aid-accessibility",
+            "text": "Read article 1 by Eric Eggert"
+          }
+        },
+        {
+          "heading": "Article 2: A Simple Layout For Slack"
+        },
+        {
+          "icon": "n19",
+          "lines": [
+            "**Slack** is an app for chatting at work.",
+            "Slack has a simple layout.",
+            "It shows everything in one column.",
+            "It is easy to scroll and to make bigger."
+          ]
+        },
+        {
+          "icon": "c08",
+          "lines": [
+            "I love the simple layout.",
+            "I use a **magnifier**.",
+            "A magnifier makes things on the screen bigger.",
+            "The simple layout is easy for me to use."
+          ]
+        },
+        {
+          "icon": "c11",
+          "lines": [
+            "The Slack team listened to disabled people.",
+            "For example, people who use their eyes to control a computer.",
+            "They also tested the layout with users before it went online."
+          ]
+        },
+        {
+          "icon": "c07",
+          "lines": [
+            "But I still have problems with Slack in a web browser.",
+            "When I make the text twice as big, I cannot use it well.",
+            "The main version of an app must also be accessible."
+          ],
+          "link": {
+            "href": "#slack-zoom",
+            "text": "Read about my test of Slack"
+          }
+        },
+        {
+          "source": {
+            "href": "https://www.youtube.com/watch?v=VpH1Qryi50E",
+            "text": "Watch the talk on YouTube"
+          }
+        },
+        {
+          "heading": "Article 3: Starting In Accessibility Has Ups And Downs"
+        },
+        {
+          "icon": "n20",
+          "lines": [
+            "Alastair Campbell wrote about people who start to work on accessibility.",
+            "He says they often feel these things, one after the other:"
+          ],
+          "list": [
+            "Something happens, and they get interested.",
+            "They get very excited.",
+            "They feel let down, because the work is hard.",
+            "If they keep going, they understand the work better."
+          ]
+        },
+        {
+          "icon": "c08",
+          "lines": [
+            "This can help everyone who works on accessibility."
+          ]
+        },
+        {
+          "source": {
+            "href": "https://alastairc.uk/blog/2026/10/new-accessibility-hype-cycle/",
+            "text": "Read article 3 by Alastair Campbell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "slack-zoom",
+      "title": "I Tested Slack With Bigger Text",
+      "blocks": [
+        {
+          "icon": "c05",
+          "lines": [
+            "There are rules for accessible websites.",
+            "One rule says: you must be able to make the text twice as big.",
+            "Nothing must go missing.",
+            "Everything must still work."
+          ]
+        },
+        {
+          "icon": "n21",
+          "lines": [
+            "I use Slack at work in a web browser.",
+            "I made everything twice as big in the browser.",
+            "I found 3 problems.",
+            "I find these problems on many websites."
+          ]
+        },
+        {
+          "icon": "c07",
+          "lines": [
+            "You can see only one message.",
+            "The date covers this message.",
+            "So you cannot read it."
+          ],
+          "heading": "Problem 1: You Cannot Read The Messages"
+        },
+        {
+          "icon": "c07",
+          "lines": [
+            "You can see only a very small part of the send button.",
+            "Sometimes you cannot see the box for writing a message or the send button at all."
+          ],
+          "heading": "Problem 2: Things Are Hidden"
+        },
+        {
+          "icon": "c07",
+          "lines": [
+            "The box for writing a message and the buttons sit on top of each other.",
+            "So the words in the box are hard to read."
+          ],
+          "heading": "Problem 3: Things Sit On Top Of Each Other"
+        }
+      ]
+    },
+    {
+      "id": "do",
+      "title": "What Can You Do?",
+      "blocks": [
+        {
+          "icon": "n21",
+          "lines": [
+            "Do you test websites or apps?",
+            "Then you can make this promise:",
+            "“I will test our product with everything twice as big.”"
+          ],
+          "link": {
+            "href": "/take-action/",
+            "text": "Make a promise on the Take Action page",
+            "notEasyRead": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "title": "Tell Me What You Think",
+      "blocks": [
+        {
+          "icon": "c11",
+          "lines": [
+            "I want to test this page with real readers.",
+            "Please tell me what is easy and what is hard to understand."
+          ],
+          "link": {
+            "href": "/notes/33/#comments",
+            "text": "Tell me what you think"
+          }
+        },
+        {
+          "icon": "c10",
+          "lines": [
+            "Do you want to read more?"
+          ],
+          "link": {
+            "href": "/notes/33/",
+            "text": "Read the full version of issue number 33",
+            "notEasyRead": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "title": "About This Page",
+      "menu": false,
+      "blocks": [
+        {
+          "icon": "c08",
+          "lines": [
+            "I wrote this page.",
+            "An AI program helped me with the first version.",
+            "I checked every sentence."
+          ]
+        }
+      ]
+    }
+  ]
+}
