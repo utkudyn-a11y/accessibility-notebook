@@ -22,7 +22,7 @@ for (const it of items) {
 
 // A doodle beside each month, about one of its stories (inline SVG, decorative)
 import fs from 'node:fs';
-const MONTH_DOODLES = { '2026-10': 'dog', '2026-09': 'tv', '2026-08': 'sign', '2026-07': 'popcorn', '2026-06': 'gavel', '2026-05': 'ball', '2026-04': 'pledge', '2026-03': 'laptop', '2026-02': 'coin', '2026-01': 'kiosk' };
+const MONTH_DOODLES = { '2026-11': 'health', '2026-10': 'dog', '2026-09': 'tv', '2026-08': 'sign', '2026-07': 'popcorn', '2026-06': 'gavel', '2026-05': 'ball', '2026-04': 'pledge', '2026-03': 'laptop', '2026-02': 'coin', '2026-01': 'kiosk' };
 const doodle = (key) => MONTH_DOODLES[key] && fs.readFileSync(`public/images/figures/dd-${MONTH_DOODLES[key]}.svg`, 'utf8').replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
 ---
 <Base title="Digital Accessibility News" description="Digital accessibility news from around the world, collected and commented on by Utku Demiryakan. Grouped by the month each story was first published.">
