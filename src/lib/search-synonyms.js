@@ -28,4 +28,8 @@ export const SYNONYMS = [
   ['ux', 'user experience'],
   ['aria', 'accessible rich internet applications'],
   ['nvda', 'nonvisual desktop access'],
+  ['gta', 'grand theft auto'],
+  ['meity', 'ministry of electronics and information technology'],
+  ['gao', 'government accountability office'],
+  ['als', 'amyotrophic lateral sclerosis'],
 ];

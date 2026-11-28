@@ -863,6 +863,82 @@
    ]
   ]
  },
+ "/images/notes-33-1.png": {
+  "width": 1150,
+  "height": 681,
+  "webp": [
+   [
+    "/images/webp/notes-33-1-480.webp",
+    480
+   ],
+   [
+    "/images/webp/notes-33-1-800.webp",
+    800
+   ],
+   [
+    "/images/webp/notes-33-1-1150.webp",
+    1150
+   ]
+  ]
+ },
+ "/images/notes-33-2.png": {
+  "width": 1132,
+  "height": 655,
+  "webp": [
+   [
+    "/images/webp/notes-33-2-480.webp",
+    480
+   ],
+   [
+    "/images/webp/notes-33-2-800.webp",
+    800
+   ],
+   [
+    "/images/webp/notes-33-2-1132.webp",
+    1132
+   ]
+  ]
+ },
+ "/images/notes-33-3.png": {
+  "width": 1153,
+  "height": 667,
+  "webp": [
+   [
+    "/images/webp/notes-33-3-480.webp",
+    480
+   ],
+   [
+    "/images/webp/notes-33-3-800.webp",
+    800
+   ],
+   [
+    "/images/webp/notes-33-3-1153.webp",
+    1153
+   ]
+  ]
+ },
+ "/images/notes-33-cover.jpg": {
+  "width": 1600,
+  "height": 900,
+  "webp": [
+   [
+    "/images/webp/notes-33-cover-480.webp",
+    480
+   ],
+   [
+    "/images/webp/notes-33-cover-800.webp",
+    800
+   ],
+   [
+    "/images/webp/notes-33-cover-1280.webp",
+    1280
+   ],
+   [
+    "/images/webp/notes-33-cover-1600.webp",
+    1600
+   ]
+  ]
+ },
  "/images/stories-ux-designer-email.png": {
   "width": 1200,
   "height": 675,
