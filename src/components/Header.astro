@@ -4,7 +4,7 @@ const links = [
   { href: '/news/', label: 'News' },
   { href: '/inspirations/', label: 'Inspirations' },
   { href: '/notes/', label: 'Full Issues' },
-  { href: '/stories/', label: 'Stories' },
+  { href: '/stories/', label: 'Interactive', more: ' Stories' },
   { href: '/take-action/', label: 'Take Action' },
   { href: '/search/', label: 'Search', icon: true },
 ];
@@ -24,7 +24,7 @@ const inSection = (href) => path.startsWith(href) && path !== href;
           <li>
             <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : inSection(l.href) ? 'true' : undefined}>
               {l.icon && <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6" /><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg>}
-              {l.label}
+              {l.label}{l.more && <span class="visually-hidden">{l.more}</span>}
             </a>
           </li>
         ))}

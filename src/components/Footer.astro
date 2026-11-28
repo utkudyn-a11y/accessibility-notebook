@@ -1,6 +1,11 @@
 ---
 import { BUTTONDOWN_USER } from '../consts.js';
+import { getIssues } from '../lib/issues.js';
 const year = new Date().getFullYear();
+// "Read while listening": a random album from the "Created While Listening" line of every issue.
+// One compact line; it needs JavaScript, so it stays hidden without it.
+const albums = getIssues().filter((i) => i.album?.title)
+  .map((i) => ({ n: i.number, artist: i.album.artist, title: i.album.title, url: i.album.url, issue: `${i.url}#album` }));
 ---
 <footer class="site-footer">
   <div class="wrap inner">
@@ -11,9 +16,34 @@ const year = new Date().getFullYear();
       <li><a href="/rss.xml">RSS feed</a></li>
       <li><a href="/privacy/">Privacy</a></li>
     </ul>
+    <p class="listen" hidden data-albums={JSON.stringify(albums)}>
+      <span class="lbl">Read while listening:</span>
+      <button type="button" class="pick">Pick an album</button>
+      <span class="result" aria-live="polite"></span>
+    </p>
     <p class="copy">© {year} Utku Demiryakan</p>
   </div>
 </footer>
+
+<script>
+  const box = document.querySelector<HTMLElement>('.site-footer .listen');
+  if (box) {
+    const albums: { n: number; artist: string; title: string; url: string; issue: string }[] = JSON.parse(box.dataset.albums || '[]');
+    const btn = box.querySelector<HTMLButtonElement>('.pick')!;
+    const out = box.querySelector<HTMLElement>('.result')!;
+    const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    let last = -1;
+    if (albums.length) box.hidden = false;
+    btn.addEventListener('click', () => {
+      let i = Math.floor(Math.random() * albums.length);
+      if (albums.length > 1 && i === last) i = (i + 1) % albums.length;
+      last = i;
+      const a = albums[i];
+      out.innerHTML = `<a href="${esc(a.url)}">${esc(a.title)}</a> by ${esc(a.artist)}, from <a href="${esc(a.issue)}">Notes # ${a.n}</a>`;
+      btn.textContent = 'Pick another';
+    });
+  }
+</script>
 
 <style>
   .site-footer { margin-top: 5rem; border-top: 2px solid var(--rule); background: var(--tint); }
@@ -22,4 +52,9 @@ const year = new Date().getFullYear();
   ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; margin: 0; padding: 0; }
   li + li { margin-top: 0; }
   .copy { color: var(--ink-soft); font-size: var(--step--1); }
+  .listen { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; font-size: var(--step--1); }
+  .listen[hidden] { display: none; }
+  .listen .lbl { font-weight: 800; }
+  .listen .pick { font: inherit; font-weight: 800; color: var(--notebook); background: #fff; border: 2px solid var(--notebook); border-radius: 999px; padding: 0.15rem 0.75rem; cursor: pointer; }
+  .listen .pick:hover { background: var(--notebook); color: #fff; }
 </style>

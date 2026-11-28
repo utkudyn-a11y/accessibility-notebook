@@ -29,7 +29,14 @@ const sizes = big ? '(min-width: 56rem) min(47vw, 35rem), calc(100vw - 2rem)' : 
 </article>
 
 <style>
-  .issue-card { display: grid; gap: 1rem; align-content: start; }
+  .issue-card { position: relative; display: grid; gap: 1rem; align-content: start; }
+  /* the whole card, cover included, is the title link's click area; the album link sits above it */
+  .title a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  .album a { position: relative; z-index: 2; }
+  .title a:focus-visible { outline: none; }
+  .issue-card:has(.title a:focus-visible) { outline: 3px solid var(--notebook); outline-offset: 4px; border-radius: 8px; }
+  .issue-card:has(.title a:hover) .title a { color: var(--notebook); text-decoration-color: currentColor; }
+  @media (forced-colors: active) { .issue-card:has(.title a:focus-visible) { outline-color: Highlight; } }
   .issue-card img { width: 100%; border-radius: 8px; border: 1px solid var(--rule); }
   .date { margin: 0; color: var(--ink-soft); font-size: var(--step--1); }
   .title { margin: 0.2rem 0 0; font-size: 1.15rem; line-height: 1.3; }
@@ -37,6 +44,7 @@ const sizes = big ? '(min-width: 56rem) min(47vw, 35rem), calc(100vw - 2rem)' : 
   .title a:hover { color: var(--notebook); text-decoration-color: currentColor; }
 
   /* The latest issue: a notebook page with ruled lines and a margin line */
+  .big:has(.title a:hover) { box-shadow: 0 0 0 1px var(--notebook); }
   .big { grid-template-columns: 1fr; gap: 0; border: 2px solid var(--notebook); border-radius: 12px; overflow: hidden; background: var(--paper); }
   .big img { border: 0; border-radius: 0; }
   .big .text {
