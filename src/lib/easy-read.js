@@ -1,5 +1,6 @@
 // Easy Read versions of issues: src/data/easy-read/notes-NN.json, shown at /notes/NN/easy-read/.
 // The rules they follow are in the Easy Read checklist; README.md documents the file format.
+import fs from 'node:fs';
 import { getIssues } from './issues.js';
 import { discussionId } from './discussion.js';
 
@@ -19,6 +20,8 @@ function check(er, issue) {
   const blocks = [...er.intro, ...er.sections.flatMap((s) => s.blocks)];
   for (const b of blocks) {
     if (b.icon && !ICONS[b.icon]) throw new Error(`Easy Read ${n}: unknown icon "${b.icon}". Icons are in src/assets/easy-read-icons/.`);
+    if (b.image && (!b.image.src || !b.image.alt)) throw new Error(`Easy Read ${n}: an image needs src and alt`);
+    if (b.image && !fs.existsSync(`public${b.image.src}`)) throw new Error(`Easy Read ${n}: image ${b.image.src} is not in public/`);
     if (b.vote) {
       const d = (issue.discussion || [])[b.vote.question - 1];
       if (!d) throw new Error(`Easy Read ${n}: issue ${n} has no Discussion Corner question number ${b.vote.question}`);

@@ -46,7 +46,8 @@
           "icon": "n16",
           "lines": [
             "Zincirlikuyu is a very busy place in Istanbul.",
-            "People walk under the road there to get to the metro, the bus and a shopping centre.",
+            "People walk under the road there.",
+            "From there, they go to the metro, the bus or a shopping centre.",
             "There were **moving walkways** there.",
             "A moving walkway is a floor that moves and carries you.",
             "You can find them at airports."
@@ -94,7 +95,7 @@
           ],
           "list": [
             "You can make the game easier.",
-            "You can change the shadows and the colors, so the picture is easier to see.",
+            "You can change the shadows and the colours, so the picture is easier to see.",
             "You can turn on **audio description** for the films in the game. Audio description is a voice that tells you what happens on the screen."
           ]
         },
@@ -134,9 +135,9 @@
             "For example:"
           ],
           "list": [
-            "It made its own tool that checks websites.",
+            "It made its own tool for accessibility checks.",
             "It made rules for good design.",
-            "It gives a **certificate** when a website or app passes a check. A certificate is a paper that shows this."
+            "It gives a **certificate** when a website or app passes an accessibility check. A certificate is a paper that shows this."
           ]
         },
         {
@@ -187,7 +188,7 @@
         {
           "icon": "c06",
           "lines": [
-            "A government office in the United States checked other government offices.",
+            "A government office in the United States checked how accessible other government offices are.",
             "It found these problems:"
           ],
           "list": [
@@ -229,7 +230,8 @@
           "icon": "c13",
           "lines": [
             "**AI** is a computer program.",
-            "It can answer questions and write computer code.",
+            "It can answer questions and describe pictures.",
+            "It can also write computer code.",
             "Now many disabled people use AI to make their own tools.",
             "These tools help them use websites and apps that are not accessible.",
             "This gives them freedom."
@@ -351,7 +353,7 @@
         {
           "icon": "c05",
           "lines": [
-            "There are rules for accessible websites.",
+            "**WCAG** are the rules for accessible websites.",
             "One rule says: you must be able to make the text twice as big.",
             "Nothing must go missing.",
             "Everything must still work."
@@ -373,15 +375,24 @@
             "The date covers this message.",
             "So you cannot read it."
           ],
-          "heading": "Problem 1: You Cannot Read The Messages"
+          "heading": "Problem 1: You Cannot Read The Messages",
+          "image": {
+            "src": "/images/notes-33-1.png",
+            "alt": "Slack with everything twice as big. A date covers the only message you can see. The box for writing a message fills most of the screen."
+          }
         },
         {
           "icon": "c07",
           "lines": [
             "You can see only a very small part of the send button.",
-            "Sometimes you cannot see the box for writing a message or the send button at all."
+            "Sometimes you cannot see the box for writing a message.",
+            "Then you cannot see the send button either."
           ],
-          "heading": "Problem 2: Things Are Hidden"
+          "heading": "Problem 2: Things Are Hidden",
+          "image": {
+            "src": "/images/notes-33-2.png",
+            "alt": "Slack with everything twice as big. You can see the buttons for writing, but there is no box for writing a message and no send button."
+          }
         },
         {
           "icon": "c07",
@@ -389,7 +400,11 @@
             "The box for writing a message and the buttons sit on top of each other.",
             "So the words in the box are hard to read."
           ],
-          "heading": "Problem 3: Things Sit On Top Of Each Other"
+          "heading": "Problem 3: Things Sit On Top Of Each Other",
+          "image": {
+            "src": "/images/notes-33-3.png",
+            "alt": "Slack with everything twice as big. The buttons sit on top of the words in the box for writing a message."
+          }
         }
       ]
     },

@@ -3,6 +3,7 @@
 import Base from '../../../layouts/Base.astro';
 import { getEasyReads, easyReadIcon, easyLine } from '../../../lib/easy-read.js';
 import { formatDateLong } from '../../../lib/issues.js';
+import { pictureHtml } from '../../../lib/images.js';
 import '../../../styles/question.css';
 
 export function getStaticPaths() {
@@ -86,6 +87,7 @@ const votes = er.sections.flatMap((s) => s.blocks.filter((b) => b.vote).map((b) 
                   {b.heading && <h3>{b.heading}</h3>}
                   {b.lines.map((l) => <p set:html={easyLine(l)} />)}
                   {b.list && <ul class="er-list">{b.list.map((l) => <li set:html={easyLine(l)} />)}</ul>}
+                  {b.image && <p class="er-img" set:html={pictureHtml(b.image.src, b.image.alt, { sizes: '(min-width: 48rem) 36rem, calc(100vw - 7rem)' })} />}
                   {b.link && <p><a href={b.link.href}>{b.link.text}</a>{b.link.notEasyRead && ' (not in Easy Read)'}</p>}
                 </div>
               </div>
@@ -125,6 +127,8 @@ const votes = er.sections.flatMap((s) => s.blocks.filter((b) => b.vote).map((b) 
   .er h2 { margin-top: 2.2em; padding-top: 1.2rem; border-top: 2px solid var(--rule); scroll-margin-top: 1rem; }
   .er-row { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1.4rem; align-items: start; margin: 0 0 2.25rem; }
   .er-icon { display: block; width: 4.5rem; height: 4.5rem; color: var(--notebook); }
+  .er-img { margin-top: 0.75rem; }
+  .er-img :global(img) { display: block; max-width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 0.5rem; }
   .er-icon:empty { height: 0; }
   .er-icon :global(svg), .er-switch-icon :global(svg) { width: 100%; height: 100%; display: block; }
   .er-text p { margin: 0 0 0.3em; font-size: 1.3125rem; line-height: 1.6; }
