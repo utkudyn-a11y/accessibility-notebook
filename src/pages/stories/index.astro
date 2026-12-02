@@ -95,7 +95,8 @@ const STORIES = [
   }
   @media (max-width: 40rem) { .art { height: 9rem; } }
   @media (forced-colors: active) {
-    .start { forced-color-adjust: none; background: ButtonText; color: ButtonFace; }
+    /* part of the card link, not a separate button: link colours and a border instead of a filled pill */
+    .start { background: Canvas; color: LinkText; border: 2px solid LinkText; }
     .story, .art { border-color: CanvasText; }
     .art img { forced-color-adjust: none; background: #fff; }
     .story:has(h2 a:focus-visible) { outline-color: Highlight; }
