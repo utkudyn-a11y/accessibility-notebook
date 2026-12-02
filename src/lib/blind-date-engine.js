@@ -9,10 +9,14 @@ export const MAX_ENERGY = 10;
 export const LUCK = 0.25;
 export const ACCESSIBLE = 30;
 
+// a text variant: "storm" means the flag storm is set; "email:ignore" means option ignore was chosen at email
 const pickText = (m, fl, chosen = {}) => {
   for (const k of Object.keys(m)) {
     if (k === 'else') continue;
-    if (fl[k] || chosen[k.split(':')[0]] === k.split(':')[1]) return m[k];
+    if (k.includes(':')) {
+      const [scene, option] = k.split(':');
+      if (chosen[scene] === option) return m[k];
+    } else if (fl[k]) return m[k];
   }
   return m.else;
 };

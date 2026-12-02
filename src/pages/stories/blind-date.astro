@@ -186,7 +186,8 @@ const intro = D.intro.split(' You start with ')[0];
     }
     if (s.phase === 'over') {
       const g = G.gameOverText(s);
-      return head('Game over', g.title) + scene(g.fig, P(g.text)) + `<div class="choices end"><button type="button" class="btn" data-restart>Try again</button></div>`;
+      // charisma can run out on arrival at 19:00 (soaked): show what just happened before the ending
+      return head('Game over', g.title) + scene(g.fig, s.soak ? P(G.preText(s)) : '', s.soak ? P(fxText(s.soak), 'fx') : '', P(g.text)) + `<div class="choices end"><button type="button" class="btn" data-restart>Try again</button></div>`;
     }
     const e = G.ending(s), score = G.score(s);
     return head('Your ending', e.title) + scene(e.fig, P(e.text.replace('{score}', String(score))))
