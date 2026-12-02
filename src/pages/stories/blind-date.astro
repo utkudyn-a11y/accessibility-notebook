@@ -1,0 +1,342 @@
+---
+// Interactive story: A User’s Journey: Blind Date. A blind student's first date, over two days.
+// Ten decisions change three stats (energy, charisma, time); any of them at 0 ends the story.
+// Random options show four identical buttons, like an unlabelled interface; one in four is right.
+// The rules and every path live in src/lib/blind-date-engine.js and src/data/blind-date.json;
+// scripts/test-blind-date.mjs plays every path. Design doc: "Blind Date — Game Design" (Claude Docs).
+// Accessibility: real buttons, stats as text, every change written out in words, focus moves to each new
+// heading, one polite status line, no timers and no animation.
+import Base from '../../layouts/Base.astro';
+import D from '../../data/blind-date.json';
+const intro = D.intro.split(' You start with ')[0];
+---
+<Base title="Blind Date · A User’s Journey" description="An interactive story. Last year at university, and finally a date. Between you and Deniz: a dating app, an online shop, a café and a lot of barriers.">
+  <div class="wrap page reading">
+    <p class="game-back"><a href="/stories/">← All stories</a></p>
+    <div class="sheet game">
+      <h1 tabindex="-1"><span class="series">A User’s Journey<span class="visually-hidden">:</span></span> Blind Date</h1>
+
+      <noscript><p>This story needs JavaScript to play.</p></noscript>
+
+      <div class="screen" data-screen="intro">
+        <img class="fig" src="/images/figures/st-blinddate.svg" alt="" width="751" height="582" />
+        <p>{intro}</p>
+        <p>You start with <strong>{D.start.E} energy</strong>, <strong>{D.start.C} charisma</strong> and <strong>{D.start.T} time</strong>. Keep as much of them as you can until the end of your date. If any of them reaches 0, the story ends.</p>
+        <div class="intro-btns">
+          <button type="button" class="btn" data-continue hidden>Continue where you left off</button>
+          <button type="button" class="btn" data-start>Start the story</button>
+        </div>
+      </div>
+
+      <div class="play" hidden>
+        <h2 class="visually-hidden">Your stats</h2>
+        <dl class="stats">
+          <div><dt>Energy</dt><dd data-stat="E"></dd></div>
+          <div><dt>Charisma</dt><dd data-stat="C"></dd></div>
+          <div><dt>Time</dt><dd data-stat="T"></dd></div>
+        </dl>
+        <div class="screen" data-screen="game"></div>
+      </div>
+      <p class="visually-hidden" role="status" data-status></p>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import D from '../../data/blind-date.json';
+  import { createEngine, LUCK, ACCESSIBLE } from '../../lib/blind-date-engine.js';
+  const G = createEngine(D as any);
+  const SC = G.scenes as any[];
+  const NIGHT = SC.findIndex((s) => s.kind === 'night');
+  const STORY = 'A User’s Journey: Blind Date';
+
+  const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const fig = (name: string) => `<img class="sfig" src="/images/figures/${name}.svg" alt="" />`;
+  const minus = (n: number) => (n < 0 ? '−' : '+');
+  const fxText = (fx: any) => {
+    const parts = [['Energy', fx.E], ['Charisma', fx.C], ['Time', fx.T]].filter(([, v]) => v).map(([k, v]) => `${k} ${minus(v as number)}${Math.abs(v as number)}`);
+    const out = parts.join(', ');
+    if (fx.full) return (out ? `${out}. ` : '') + 'Energy is already full.';
+    return out || 'No change';
+  };
+  const totals = (s: any) => `You now have ${s.st.E} energy, ${s.st.C} charisma and ${s.st.T} time.`;
+  const day = (i: number) => (i < NIGHT ? 'Day 1' : 'Day 2');
+  const head = (label: string, title: string) => `<p class="count" aria-hidden="true">${label}</p><h2 tabindex="-1"><span class="visually-hidden">${label}: </span>${esc(title)}</h2>`;
+  const dyk = (q: any) => `<aside class="dyk" aria-labelledby="dyk-title"><h3 id="dyk-title">Did you know?</h3><p>${esc(q.text)}</p>
+    <p><a href="/notes/${q.n}/#${q.anchor}" target="_blank" rel="noopener">Read more in Notes # ${q.n}<span class="visually-hidden"> (opens in a new tab)</span></a> <span aria-hidden="true">↗</span></p></aside>`;
+  const scene = (name: string, ...ps: string[]) => `<div class="scene">${fig(name)}<div class="scene-text">${ps.filter(Boolean).join('')}</div></div>`;
+  const P = (t: string, cls = '') => (t ? `<p${cls ? ` class="${cls}"` : ''}>${esc(t)}</p>` : '');
+  const nextLabel = (s: any) => (s.phase === 'result' && SC[s.i].id === 'tea' ? 'Go to sleep' : s.phase === 'result' && SC[s.i].id === 'pay' ? 'Walk home' : s.phase === 'night' ? 'Wake up' : 'Continue');
+
+  const RANGES: Record<string, string> = Object.fromEntries((D as any).endings.map((e: any, i: number, a: any[]) =>
+    [e.id, i === 0 ? `${e.min} and above` : `${e.min}–${a[i - 1].min - 1}`]));
+  const tiersHtml = (mine: string) => `<section class="tiers" aria-labelledby="tiers-title"><h3 id="tiers-title">All endings</h3><ul>${(D as any).endings.map((e: any) =>
+    `<li${e.id === mine ? ' class="mine"' : ''}><img src="/images/figures/${e.fig}.svg" alt="" /><span class="t">${esc(e.title)}<br />${RANGES[e.id]}</span>${e.id === mine ? '<span class="visually-hidden">, </span><span class="tag">Your ending</span>' : ''}</li>`).join('')}</ul></section>`;
+  const outOf = `<span class="max"><span aria-hidden="true"> / </span><span class="visually-hidden"> out of </span>${ACCESSIBLE}</span>`;
+  const altText = (s: any) => { const e = G.ending(s); return `My result in ${STORY}, an interactive story on Accessibility Notebook. ${e.title}, ${e.alt}. Score: ${G.score(s)} out of ${ACCESSIBLE}. An accessible day would have been ${ACCESSIBLE}. Play at accessibilitynotebook.com/stories`; };
+  const shareText = (s: any) => `I ended my date with ${G.score(s)} out of ${ACCESSIBLE} in “Blind Date”. An accessible day would have been ${ACCESSIBLE}. Can you do better?`;
+
+  // ---- Share card, drawn on a canvas (same look as the other story cards) ----
+  const FONT = '"Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif';
+  const loadImg = (src: string) => new Promise<HTMLImageElement>((ok, err) => { const i = new Image(); i.onload = () => ok(i); i.onerror = err; i.src = src; });
+  const whiteLogo = (im: HTMLImageElement, w: number) => {
+    const c = document.createElement('canvas'); const h = Math.round((im.height / im.width) * w);
+    c.width = w; c.height = h; const x = c.getContext('2d')!;
+    x.drawImage(im, 0, 0, w, h); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#ffffff'; x.fillRect(0, 0, w, h);
+    return c;
+  };
+  const whiteFigure = async (name: string) => {
+    const svg = (await (await fetch(`/images/figures/${name}.svg`)).text()).replaceAll('#2d0a72', '#ffffff').replaceAll('#fcfbff', '#2d0a72');
+    const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+    try { return await loadImg(url); } finally { setTimeout(() => URL.revokeObjectURL(url), 1000); }
+  };
+  const wrap = (x: CanvasRenderingContext2D, text: string, maxW: number) => {
+    const lines: string[] = []; let line = '';
+    for (const w of text.split(' ')) { const t = line ? `${line} ${w}` : w; if (x.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
+    if (line) lines.push(line);
+    return lines;
+  };
+  const drawCard = async (s: any) => {
+    const e = G.ending(s), sc = String(G.score(s));
+    await Promise.all(['400 30px', '700 36px', '800 72px'].map((f) => document.fonts.load(`${f} ${FONT}`).catch(() => null)));
+    const [logo, f] = await Promise.all([loadImg('/logo.png'), whiteFigure(e.fig)]);
+    const W = 1080, H = 1080, L = 80;
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d')!;
+    x.fillStyle = '#2d0a72'; x.fillRect(0, 0, W, H); x.fillStyle = '#ffffff';
+    const lg = 66;
+    x.drawImage(whiteLogo(logo, lg), L, 80);
+    x.font = `800 34px ${FONT}`; x.textBaseline = 'middle'; x.fillText('Accessibility Notebook', L + lg + 20, 80 + lg / 2); x.textBaseline = 'alphabetic';
+    x.font = `700 32px ${FONT}`; let y = 250;
+    for (const line of wrap(x, STORY, W - L * 2)) { x.fillText(line, L, y); y += 42; }
+    y += 50;
+    const long = e.title.length > 20;
+    x.font = `800 ${long ? 56 : 68}px ${FONT}`;
+    for (const line of wrap(x, e.title, long ? 620 : 560)) { x.fillText(line, L, y); y += long ? 64 : 76; }
+    y += 30;
+    x.font = `400 32px ${FONT}`; x.fillText('Score', L, y); y += 110;
+    x.font = `800 120px ${FONT}`; x.fillText(sc, L, y);
+    const sw = x.measureText(sc).width;
+    x.font = `400 56px ${FONT}`; x.fillText(`/${ACCESSIBLE}`, L + sw + 10, y); y += 70;
+    x.font = `700 34px ${FONT}`;
+    for (const line of wrap(x, `An accessible day would have been ${ACCESSIBLE}.`, 520)) { x.fillText(line, L, y); y += 46; }
+    const fw = 360, fh = Math.round((f.height / f.width) * fw);
+    x.drawImage(f, W - L - fw, 930 - fh, fw, fh);
+    x.font = `400 28px ${FONT}`; const lead = 'Play at '; x.fillText(lead, L, 1000);
+    const lw = x.measureText(lead).width;
+    x.font = `800 28px ${FONT}`; x.fillText('accessibilitynotebook.com/stories', L + lw, 1000);
+    return new Promise<Blob>((ok) => c.toBlob((b) => ok(b!), 'image/png'));
+  };
+  const FILE = 'my-blind-date-result.png';
+  let cardBlob: Blob | null = null, cardUrl = '';
+  const showCard = async (s: any) => {
+    cardBlob = await drawCard(s);
+    if (cardUrl) URL.revokeObjectURL(cardUrl);
+    cardUrl = URL.createObjectURL(cardBlob);
+    const img = game.querySelector<HTMLImageElement>('.card-img');
+    if (img) { img.src = cardUrl; img.alt = `Your result card. ${altText(s)}`; }
+    const file = new File([cardBlob], FILE, { type: 'image/png' });
+    const sh = game.querySelector<HTMLElement>('[data-share]');
+    if (sh && navigator.canShare?.({ files: [file] })) sh.hidden = false;
+  };
+
+  const KEY = 'story-blind-date';
+  const read = (): any => { try { const s = JSON.parse(sessionStorage.getItem(KEY) || 'null'); return s && s.st && 'C' in s.st ? s : null; } catch { return null; } };
+  const save = (s: any) => { try { s ? sessionStorage.setItem(KEY, JSON.stringify(s)) : sessionStorage.removeItem(KEY); } catch {} };
+
+  const intro = document.querySelector<HTMLElement>('[data-screen="intro"]')!;
+  const play = document.querySelector<HTMLElement>('.play')!;
+  const game = document.querySelector<HTMLElement>('[data-screen="game"]')!;
+  const status = document.querySelector<HTMLElement>('[data-status]')!;
+  const say = (text: string) => { status.textContent = ''; setTimeout(() => { status.textContent = text; }, 400); };
+  const showStats = (s: any) => { (['E', 'C', 'T'] as const).forEach((k) => { (document.querySelector(`[data-stat="${k}"]`) as HTMLElement).textContent = String(Math.max(0, s.st[k])); }); };
+
+  function html(s: any): string {
+    const sc = SC[s.i];
+    if (s.phase === 'choose') {
+      const pre = G.preText(s);
+      return head(`${day(s.i)} · ${sc.time}`, sc.title)
+        + scene(sc.fig, P(pre), s.soak ? P(fxText(s.soak), 'fx') : '', P(sc.text))
+        + `<p class="ask">What do you do?</p><div class="choices">${sc.options.map((o: any, k: number) => `<button type="button" class="choice" data-choose="${k}">${esc(o.label)}</button>`).join('')}</div>`
+        + (sc.quote ? dyk(sc.quote) : '');
+    }
+    if (s.phase === 'pick') {
+      const o = sc.options[s.opt];
+      return head(`${day(s.i)} · ${sc.time}`, o.label) + P(o.pickText)
+        + `<div class="device" role="group" aria-label="${esc(o.pickGroup)}"><div class="device-bar" aria-hidden="true"></div>`
+        + [1, 2, 3, 4].map((n) => `<button type="button" class="pick" data-pick="${n}">${esc(o.buttons)}<span class="visually-hidden">, ${n} of 4</span></button>`).join('') + '</div>';
+    }
+    if (s.phase === 'result') {
+      const l = s.last;
+      const title = l.n ? `You picked ${l.noun} ${l.n} of 4` : `You chose: ${l.label}`;
+      return head(`${day(s.i)} · ${sc.time}`, title) + P(l.msg) + P(fxText(l.fx), 'fx') + `<button type="button" class="btn" data-next>${nextLabel(s)}</button>`;
+    }
+    if (s.phase === 'night') {
+      const [m, sl] = G.nightText(s);
+      return head('Night', sc.title) + scene(sc.fig, P(m), P(sl)) + P(fxText(s.last.fx), 'fx') + `<button type="button" class="btn" data-next>${nextLabel(s)}</button>`;
+    }
+    if (s.phase === 'parcel') {
+      return head(`${day(s.i)} · ${sc.time}`, sc.title) + scene(sc.fig, P(G.parcelText(s))) + P(fxText(s.last.fx), 'fx') + `<button type="button" class="btn" data-next>Continue</button>`;
+    }
+    if (s.phase === 'final') {
+      const F = (D as any).final, e = G.ending(s);
+      return head(`Day 2 · ${F.time}`, 'A photo from Deniz') + scene(F.fig, P(F.text))
+        + `<blockquote class="photo"><p>${esc(F.photo[e.id])}</p></blockquote>` + P(F.after) + dyk(F.quote)
+        + `<button type="button" class="btn" data-next>See how your story ends</button>`;
+    }
+    if (s.phase === 'over') {
+      const g = G.gameOverText(s);
+      return head('Game over', g.title) + scene(g.fig, P(g.text)) + `<div class="choices end"><button type="button" class="btn" data-restart>Try again</button></div>`;
+    }
+    const e = G.ending(s), score = G.score(s);
+    return head('Your ending', e.title) + scene(e.fig, P(e.text.replace('{score}', String(score))))
+      + `<p class="score">Your score: <strong>${score}</strong>${outOf}</p>`
+      + P((D as any).cost.replace('{30 − score}', String(ACCESSIBLE - score)), 'small')
+      + tiersHtml(e.id)
+      + `<section class="share" aria-labelledby="share-title"><h3 id="share-title">Share your result</h3>
+          <img class="card-img" alt="" width="1080" height="1080" />
+          <div class="share-btns">
+            <button type="button" class="btn" data-download>Download image</button>
+            <button type="button" class="choice" data-share hidden>Share</button>
+            <button type="button" class="choice" data-copy>Copy alt text</button>
+          </div>
+          <p class="small">When you share the image, paste the alt text into its image description.</p>
+          <p class="small"><strong>Alt text:</strong> ${esc(altText(s))}</p>
+        </section>
+        <div class="choices end"><a class="btn" href="/take-action/">Take action</a><button type="button" class="choice" data-restart>Play again</button></div>`;
+  }
+
+  function render(s: any, focus = true) {
+    intro.hidden = true; play.hidden = false; showStats(s);
+    game.innerHTML = html(s);
+    if (s.phase === 'end') showCard(s);
+    if (!focus) return;
+    (game.querySelector('h2') as HTMLElement).focus();
+    if (s.phase === 'choose') say(s.soak ? `${fxText(s.soak)}. ${totals(s)}` : s.i === 0 ? `The story has started. ${totals(s)}` : totals(s));
+    else if (s.phase === 'result' || s.phase === 'night' || s.phase === 'parcel') say(`${fxText(s.last.fx)}. ${totals(s)}`);
+    else if (s.phase === 'over') say(s.soak ? `${fxText(s.soak)}. Game over.` : 'Game over.');
+    else if (s.phase === 'end') say(`Your score is ${G.score(s)} out of ${ACCESSIBLE}. You can share your result below.`);
+  }
+
+  // Back button or reload: carry on where the reader was. Any other visit starts at the introduction;
+  // a story in progress can be continued from there. A finished story is not kept.
+  const continueBtn = document.querySelector<HTMLButtonElement>('[data-continue]')!;
+  const showIntro = (focus = false) => {
+    play.hidden = true; intro.hidden = false; game.innerHTML = '';
+    continueBtn.hidden = !state;
+    if (focus) (document.querySelector('.game h1') as HTMLElement).focus();
+  };
+  const navType = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type;
+  let state: any = read();
+  if (state && (state.phase === 'end' || state.phase === 'over')) { state = null; save(null); }
+  if (state && (navType === 'back_forward' || navType === 'reload')) render(state, false);
+  else showIntro();
+
+  document.querySelector('[data-start]')!.addEventListener('click', () => { state = G.enter(G.fresh()); save(state); render(state); });
+  continueBtn.addEventListener('click', () => { if (state) render(state); });
+
+  game.addEventListener('click', (ev) => {
+    const t = (ev.target as HTMLElement).closest('button');
+    if (!t || !state) return;
+    if (t.hasAttribute('data-download') && cardUrl) {
+      const a = document.createElement('a'); a.href = cardUrl; a.download = FILE; a.click();
+      say('Your result card is downloading.'); return;
+    }
+    if (t.hasAttribute('data-share') && cardBlob) {
+      const file = new File([cardBlob], FILE, { type: 'image/png' });
+      navigator.share({ files: [file], text: shareText(state) }).catch(() => {}); return;
+    }
+    if (t.hasAttribute('data-copy')) {
+      navigator.clipboard.writeText(altText(state)).then(() => say('Alt text copied.'), () => say('Copying failed. Select the alt text below and copy it.')); return;
+    }
+    if (t.hasAttribute('data-restart')) { state = null; save(null); showIntro(true); say('Back to the start of the story.'); return; }
+    if (t.dataset.choose) G.choose(state, Number(t.dataset.choose));
+    else if (t.dataset.pick) G.pick(state, Number(t.dataset.pick), Math.random() < LUCK);
+    else if (t.hasAttribute('data-next')) G.next(state);
+    save(state); render(state);
+  });
+</script>
+
+<style is:global>
+  .page { padding-top: 2.5rem; }
+  .game-back { margin: 0 0 1rem; font-weight: 700; }
+  .game h2 { margin-top: 0.75rem; }
+  .game h2:focus { outline: none; }
+  .game h2:focus-visible { outline: 3px solid var(--notebook); outline-offset: 4px; }
+  .game .fig { display: block; width: 13rem; height: auto; margin: 0 0 1rem; }
+  .game .stats { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0 0 1.25rem; padding: 0.75rem 1rem; border: 2px solid var(--notebook); border-radius: 8px; }
+  .game .stats div { display: flex; gap: 0.4rem; align-items: baseline; }
+  .game .stats dt { font-weight: 700; }
+  .game .stats dt::after { content: ':'; }
+  .game .stats dd { margin: 0; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .game .count { margin: 0; font-size: 0.85rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+  .game .choices { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.25rem; }
+  .game .choice, .game .btn { min-height: 44px; padding: 0.6rem 1rem; border-radius: 6px; font: inherit; font-weight: 800; text-align: left; cursor: pointer; text-decoration: none; }
+  .game .choice { background: #fff; color: var(--notebook); border: 2px solid var(--notebook); }
+  .game .btn { display: inline-flex; align-items: center; justify-content: center; margin-top: 1rem; background: var(--notebook); color: #fff; border: 2px solid var(--notebook); }
+  .game .choices .btn { margin-top: 0; justify-content: flex-start; }
+  .game .choices.end .btn, .game .choices.end .choice { justify-content: center; text-align: center; }
+  .game .choice:hover { background: #f1ebfb; }
+  .game .btn:hover { background: #fff; color: var(--notebook); }
+  .game .choice:focus-visible, .game .btn:focus-visible { outline: 3px solid var(--notebook); outline-offset: 3px; }
+  .game .fx { font-weight: 800; }
+  .game .empties { margin: 0.5rem 0 1rem; padding-left: 1.25rem; display: grid; gap: 0.35rem; }
+  .game .choice .cost { display: block; margin-top: 0.15rem; font-size: var(--step--1); font-weight: 700; color: var(--ink-soft); }
+  .game h1:focus { outline: none; }
+  .game .intro-btns { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+  .game .intro-btns .btn { margin-top: 0; }
+  .game .intro-btns .btn[hidden] { display: none; }
+  .game .scene { display: flex; align-items: center; gap: 1.25rem; margin: 0.75rem 0 1rem; }
+  .game .scene p { margin: 0; }
+  .game .sfig { flex: none; width: 9rem; height: auto; }
+  @media (max-width: 30rem) {
+    .game .scene { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+    .game .sfig { width: 8rem; }
+    .game .stats { gap: 0.25rem 1rem; padding: 0.6rem 0.8rem; font-size: 0.95rem; }
+    .game .share-btns { flex-direction: column; }
+    .game .share-btns .btn, .game .share-btns .choice { justify-content: center; text-align: center; }
+  }
+  .game .share { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 2px dashed var(--notebook); }
+  .game .share h3 { margin: 0 0 0.75rem; font-size: 1.2rem; }
+  .game .card-img { display: block; width: 100%; max-width: 26rem; height: auto; aspect-ratio: 1; border-radius: 8px; background: #2d0a72; }
+  .game .share-btns { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+  .game .share-btns .btn { margin-top: 0; }
+  .game .share-btns .choice { display: inline-flex; align-items: center; }
+  .game .score { font-size: var(--step-1); }
+  .game .small { font-size: var(--step--1); color: var(--ink-soft); }
+  .game .score .max { font-size: 0.75em; font-weight: 400; }
+  .game .tiers h3 { margin: 1.25rem 0 0.5rem; font-size: 1rem; }
+  .game .tiers ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+  .game .tiers li { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; padding: 0.75rem 0.5rem; text-align: center; border: 3px solid #e4ddf2; border-radius: 8px; color: var(--ink-soft); font-size: var(--step--1); line-height: 1.3; }
+  .game .tiers li img { width: 100%; max-width: 8rem; height: 5.5rem; object-fit: contain; opacity: 0.45; }
+  .game .tiers li.mine { border-color: var(--notebook); background: #f6f2fd; color: var(--ink); font-weight: 800; }
+  .game .tiers li.mine img { opacity: 1; }
+  .game .tiers .tag { display: inline-block; padding: 0 0.5rem; border-radius: 999px; background: var(--notebook); color: #fff; font-weight: 700; }
+  @media (max-width: 34rem) {
+    .game .tiers ul { grid-template-columns: 1fr; }
+    .game .tiers li { flex-direction: row; flex-wrap: wrap; text-align: left; }
+    .game .tiers li img { width: 4.5rem; height: 3.5rem; }
+    .game .tiers li .t { flex: 1; }
+  }
+  @media (forced-colors: active) { .game .tiers li.mine { border-color: CanvasText; } .game .tiers .tag { border: 1px solid CanvasText; } }
+  .game .why { margin-top: 1.25rem; padding: 0.75rem 1rem; border-left: 4px solid var(--notebook); background: #f6f2fd; }
+  .game .why h3 { margin: 0 0 0.25rem; font-size: 1rem; }
+  .game .why p { margin: 0.25rem 0; }
+  @media (forced-colors: active) { .game .why { border-left-color: CanvasText; background: Canvas; } .game .stats { border-color: CanvasText; } }
+  .game .series { display: block; margin: 0 0 0.1rem; font-size: var(--step--1); font-weight: 800; letter-spacing: 0.02em; color: var(--notebook); }
+  .game .ask { margin: 1.25rem 0 0; font-weight: 800; }
+  .game .ask + .choices { margin-top: 0.6rem; }
+  .game .scene-text p { margin: 0 0 0.75rem; }
+  .game .scene-text p:last-child { margin-bottom: 0; }
+  .game .scene-text .fx { margin-top: -0.4rem; }
+  .game .dyk { margin-top: 1.75rem; padding: 0.9rem 1.1rem; border: 2px dashed var(--notebook); border-radius: 8px; background: #f6f2fd; }
+  .game .dyk h3 { margin: 0 0 0.35rem; font-size: 1rem; }
+  .game .dyk p { margin: 0.25rem 0; }
+  .game .device { max-width: 20rem; margin: 1.25rem 0 0.5rem; padding: 0.9rem 0.9rem 1.2rem; border: 3px solid var(--ink); border-radius: 22px; background: #fff; display: grid; gap: 0.6rem; }
+  .game .device-bar { justify-self: center; width: 4.5rem; height: 0.35rem; margin-bottom: 0.3rem; border-radius: 999px; background: var(--rule); }
+  .game .pick { min-height: 48px; padding: 0.6rem 1rem; border: 2px solid var(--notebook); border-radius: 6px; background: #fff; color: var(--notebook); font: inherit; font-weight: 800; text-align: left; text-decoration: underline; cursor: pointer; }
+  .game .pick:hover { background: #f1ebfb; }
+  .game .pick:focus-visible { outline: 3px solid var(--notebook); outline-offset: 3px; }
+  .game .photo { margin: 1rem 0; padding: 0.75rem 1rem; border-left: 4px solid var(--notebook); font-style: italic; }
+  @media (forced-colors: active) { .game .dyk, .game .device { border-color: CanvasText; background: Canvas; } .game .photo { border-left-color: CanvasText; } }
+</style>

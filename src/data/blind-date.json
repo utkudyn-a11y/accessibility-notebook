@@ -1,0 +1,686 @@
+{
+ "start": {
+  "E": 8,
+  "C": 4,
+  "T": 12
+ },
+ "intro": "It is your last year at university. Every year so far, you have been on your own, and you are fed up with it. Tonight your roommates take your phone, download a dating app and hand it back: “Your turn.” You are blind, and you use your screen reader at full speed. Your phone has never been the problem. The apps are another story. You start with 8 energy, 4 charisma and 12 time. Keep as much of them as you can until the end of your date.",
+ "scenes": [
+  {
+   "id": "face",
+   "time": "18:00",
+   "title": "Face check",
+   "quote": {
+    "n": 15,
+    "text": "Face checks for age verification can be hard for blind people: it is not easy to find the camera and keep your face inside the frame.",
+    "kind": "did-you-know",
+    "anchor": "inspiration-1"
+   },
+   "text": "The app wants to check that you are over 18: “Look into the camera and keep your face inside the frame.” Your screen reader does not tell you where the frame is.",
+   "options": [
+    {
+     "id": "alone",
+     "label": "Try again and again on your own",
+     "d": [
+      0,
+      0,
+      -2
+     ],
+     "msg": "It works on the eleventh try. You are in."
+    },
+    {
+     "id": "roommate",
+     "label": "Ask a roommate to hold the phone",
+     "d": [
+      -2,
+      0,
+      0
+     ],
+     "msg": "Your roommates hold the phone, take bets and cheer when it works. You are in, and tired."
+    },
+    {
+     "id": "idcard",
+     "label": "Verify with your ID card instead",
+     "d": [
+      -1,
+      0,
+      -1
+     ],
+     "msg": "Now the app wants a photo of your ID card. It takes a while, but you are in."
+    }
+   ],
+   "fig": "bd-face"
+  },
+  {
+   "id": "volley",
+   "time": "19:00",
+   "title": "A match",
+   "quote": {
+    "n": 7,
+    "text": "Hobby and leisure websites have about 20 more accessibility errors on their home pages than government, finance and career websites.",
+    "kind": "did-you-know",
+    "anchor": "in-detail"
+   },
+   "text": "You match with Deniz, and the chat goes well. Then Deniz writes: “I’m crazy about volleyball. Do you follow it?” You do not. You open a sports website to learn enough to keep up. The page is full of unlabelled links and live scores that keep changing.",
+   "options": [
+    {
+     "id": "research",
+     "label": "Go through the sports website link by link",
+     "d": [
+      0,
+      1,
+      -2
+     ],
+     "flags": [
+      "goodchat"
+     ],
+     "msg": "An hour later, you know the teams, the rules and last week’s big match. Deniz is impressed."
+    },
+    {
+     "id": "bluff",
+     "label": "Keep chatting without looking anything up",
+     "d": [
+      0,
+      -1,
+      0
+     ],
+     "msg": "Deniz mentions a famous player. You have no idea who that is, and it shows. The chat stumbles."
+    },
+    {
+     "id": "random",
+     "label": "To find the match reports, try a random link",
+     "random": true,
+     "buttons": "Link",
+     "ok": {
+      "d": [
+       0,
+       1,
+       0
+      ],
+      "flags": [
+       "goodchat"
+      ],
+      "msg": "Right link: last week’s match report. Now you have something to talk about."
+     },
+     "fail": {
+      "msg": "Wrong link: a betting site full of pop-ups. You close it and try again. When you are back, the chat has gone quiet."
+     },
+     "pickText": "Your screen reader finds four links, and they all say the same thing. Pick one.",
+     "pickGroup": "The sports website",
+     "pickNoun": "link"
+    }
+   ],
+   "fig": "bd-match"
+  },
+  {
+   "id": "outfit",
+   "time": "20:00",
+   "title": "Something to wear",
+   "quote": {
+    "n": 8,
+    "text": "In Korea, visually impaired users took online shops to court over product images without alternative text. The Supreme Court agreed that missing alt text is discriminatory, but still dismissed the damages.",
+    "kind": "did-you-know",
+    "anchor": "news-2"
+   },
+   "pre": {
+    "goodchat": "The chat keeps going. Before you know it, you have a date: a walk in the park, tomorrow at 19:30.",
+    "else": "You stumbled a little. Still, Deniz says yes to a date: a walk in the park, tomorrow at 19:30."
+   },
+   "text": "You have nothing nice to wear. You open an online shop that delivers tomorrow. Every product is called “A white shirt”, and none of the photos has a description.",
+   "options": [
+    {
+     "id": "chat",
+     "label": "Ask the shop’s chat to describe each shirt",
+     "d": [
+      0,
+      0,
+      -2
+     ],
+     "msg": "The assistant describes six shirts, one by one. You pick a plain white one. It arrives tomorrow."
+    },
+    {
+     "id": "roommate",
+     "label": "Ask a roommate to choose one for you",
+     "d": [
+      -2,
+      0,
+      0
+     ],
+     "msg": "Your roommate scrolls through a hundred shirts and has an opinion on every one. You end up with a plain white one. It arrives tomorrow."
+    },
+    {
+     "id": "random",
+     "label": "Order a random “A white shirt”",
+     "random": true,
+     "buttons": "A white shirt",
+     "delayed": true,
+     "ok": {
+      "d": [
+       0,
+       0,
+       0
+      ],
+      "msg": "One tap, and it is ordered. It arrives tomorrow."
+     },
+     "fail": {
+      "d": [
+       0,
+       0,
+       0
+      ],
+      "flags": [
+       "weird"
+      ],
+      "msg": "One tap, and it is ordered. It arrives tomorrow."
+     },
+     "pickText": "Your screen reader finds four products, and they all say the same thing. Pick one.",
+     "pickGroup": "The online shop",
+     "pickNoun": "shirt"
+    }
+   ],
+   "fig": "bd-shirt"
+  },
+  {
+   "id": "tea",
+   "time": "21:00",
+   "title": "Herbal tea",
+   "quote": {
+    "n": 7,
+    "text": "When disabled people tested Dutch webshops, ordering was entirely impossible in 61 percent of them.",
+    "kind": "did-you-know",
+    "anchor": "news-2"
+   },
+   "text": "Your heart is racing. To sleep well, you try to order a herbal tea from the café down the street. But every product button on the order page just says “Add”. Which one is the herbal tea?",
+   "options": [
+    {
+     "id": "online",
+     "label": "Open every product page, one by one",
+     "d": [
+      0,
+      0,
+      -2
+     ],
+     "flags": [
+      "tea"
+     ],
+     "msg": "Forty minutes and twelve products later, you find it. The tea is at your door soon after."
+    },
+    {
+     "id": "call",
+     "label": "Call the café",
+     "d": [
+      -1,
+      0,
+      -1
+     ],
+     "flags": [
+      "tea"
+     ],
+     "msg": "The café is about to close. You spell your address twice, but the tea arrives."
+    },
+    {
+     "id": "random",
+     "label": "Tap a random “Add” button",
+     "random": true,
+     "buttons": "Add",
+     "delayed": true,
+     "ok": {
+      "d": [
+       0,
+       0,
+       0
+      ],
+      "flags": [
+       "tea"
+      ],
+      "msg": "Something is on its way. Twenty minutes later, a hot cup is at your door. You drink it in bed."
+     },
+     "fail": {
+      "d": [
+       0,
+       0,
+       0
+      ],
+      "flags": [
+       "coffee"
+      ],
+      "msg": "Something is on its way. Twenty minutes later, a hot cup is at your door. You drink it in bed."
+     },
+     "pickText": "Your screen reader finds four buttons, and they all say the same thing. Pick one.",
+     "pickGroup": "The café’s order page",
+     "pickNoun": "button"
+    }
+   ],
+   "fig": "bd-tea"
+  },
+  {
+   "id": "night",
+   "time": "Night",
+   "title": "Good night",
+   "kind": "night",
+   "message": {
+    "goodchat": "Deniz sends a voice message: “Good night. Can’t wait for tomorrow.” You listen to it twice, smiling.",
+    "else": "Deniz writes: “Good night.” Just that. You read it three times."
+   },
+   "sleep": {
+    "tea": "The tea works. You sleep deeply.",
+    "coffee": "That was not herbal tea. It was a double espresso. You stare at the ceiling until 4:00."
+   },
+   "fig": "bd-night"
+  },
+  {
+   "id": "email",
+   "time": "08:00",
+   "title": "The professor’s email",
+   "quote": {
+    "n": 16,
+    "text": "Out of 376,348 emails tested in 2026, 99.88 percent had serious or critical accessibility problems.",
+    "kind": "did-you-know",
+    "anchor": "news-3"
+   },
+   "text": "You wake up. Your class starts at 9:00. There is an email from your professor, but it is just one image. Your screen reader says: “Image.”",
+   "options": [
+    {
+     "id": "ai",
+     "label": "Ask an AI app to read the image",
+     "d": [
+      2,
+      0,
+      -1
+     ],
+     "msg": "The AI app reads it: “Today’s class is cancelled.” You go back to sleep for an hour."
+    },
+    {
+     "id": "classmate",
+     "label": "Ask in the class group chat",
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "msg": "Twenty minutes later, someone replies: “Class is cancelled. Didn’t you read the email?” You go back to sleep, a little annoyed."
+    },
+    {
+     "id": "ignore",
+     "label": "Skip it and go to class",
+     "d": [
+      -2,
+      0,
+      0
+     ],
+     "msg": "You rush across campus in the cold. The classroom is empty. Someone in the corridor tells you: the class was cancelled by email."
+    }
+   ],
+   "fig": "bd-email"
+  },
+  {
+   "id": "tv",
+   "time": "10:00",
+   "title": "The canteen",
+   "quote": {
+    "n": 10,
+    "text": "In the US, a rule to make on-screen emergency information audible for blind people was due in 2015. It has been delayed again and again, now until 2027, because broadcasters say there is no technical solution.",
+    "kind": "did-you-know",
+    "anchor": "news-2"
+   },
+   "pre": {
+    "email:ignore": "Since you are on campus anyway, you wait for your 11:00 class in the canteen and get some breakfast.",
+    "else": "Rested, you head to campus for your 11:00 class and stop at the canteen for breakfast."
+   },
+   "text": "The TV on the wall shows the news. The music changes, and the presenter says, “Take a look at this warning.” Then nothing. Something is scrolling across the screen.",
+   "options": [
+    {
+     "id": "app",
+     "label": "Check the weather app on your phone",
+     "d": [
+      0,
+      1,
+      -1
+     ],
+     "flags": [
+      "storm"
+     ],
+     "msg": "A storm is coming this evening. You text Deniz: “Rain at 19:00. Shall we meet in a café instead?” Deniz: “Good thinking!”"
+    },
+    {
+     "id": "ask",
+     "label": "Ask the person at the next table what the screen says",
+     "d": [
+      -1,
+      1,
+      0
+     ],
+     "flags": [
+      "storm"
+     ],
+     "msg": "They read it out for you: a storm is coming this evening. You text Deniz: “Rain at 19:00. Shall we meet in a café instead?” Deniz: “Good thinking!”"
+    },
+    {
+     "id": "ignore",
+     "label": "Ignore it and eat",
+     "d": [
+      0,
+      0,
+      0
+     ],
+     "msg": "You finish your breakfast. Whatever it was, it is gone."
+    }
+   ],
+   "fig": "bd-canteen"
+  },
+  {
+   "id": "day",
+   "time": "14:00",
+   "title": "A free afternoon",
+   "text": "Your last class ends early. You have a few free hours before the date, but only enough for one thing.",
+   "options": [
+    {
+     "id": "photos",
+     "label": "Ask an AI app to describe Deniz’s profile photos",
+     "d": [
+      0,
+      1,
+      0
+     ],
+     "msg": "None of the photos has a description, so the AI app goes through them one by one: a volleyball net, a dog, a big laugh. Now you know what to ask about."
+    },
+    {
+     "id": "jacket",
+     "label": "Ask your roommate to lend you their best jacket",
+     "d": [
+      -1,
+      2,
+      0
+     ],
+     "msg": "Your roommate says yes, if you clean the kitchen first. You clean the kitchen. The jacket looks great on you."
+    },
+    {
+     "id": "nap",
+     "label": "Take a nap before the date",
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "msg": "You set an alarm and sleep for an hour. You wake up fresh."
+    }
+   ],
+   "fig": "bd-afternoon"
+  },
+  {
+   "id": "parcel",
+   "time": "18:00",
+   "title": "The parcel",
+   "kind": "parcel",
+   "msg": {
+    "weird": "The parcel arrives. You ask your roommates how it looks. Silence, then laughter. It is “A white shirt”, all right: covered in cartoon bananas. Nothing else is clean, so you wear it.",
+    "else": "The parcel arrives: a plain white shirt, as promised. You are ready."
+   },
+   "weird": [
+    0,
+    -2,
+    0
+   ],
+   "fig": "bd-parcel"
+  },
+  {
+   "id": "travel",
+   "time": "19:00",
+   "title": "On your way",
+   "quote": {
+    "n": 18,
+    "text": "On travel websites, CAPTCHAs and other checks at checkout are among the hardest steps for disabled people. They affect 81 percent of users.",
+    "kind": "did-you-know",
+    "anchor": "news-3"
+   },
+   "pre": {
+    "storm": "You are meeting Deniz in a café across town. You open the taxi app.",
+    "else": "You walk to the park. Halfway there, the sky opens, and you are soaked in seconds. Deniz texts: “Running to the café by the gate!” You open the taxi app."
+   },
+   "soaked": [
+    0,
+    -2,
+    0
+   ],
+   "text": "Before you can book, a CAPTCHA appears: “Select all images with traffic lights.”",
+   "options": [
+    {
+     "id": "audio",
+     "label": "Try the audio CAPTCHA",
+     "d": [
+      0,
+      0,
+      -2
+     ],
+     "msg": "The audio is a mess of noise and numbers. On the fourth try, it works. The taxi is on its way."
+    },
+    {
+     "id": "call",
+     "label": "Call the taxi company",
+     "d": [
+      -1,
+      0,
+      -1
+     ],
+     "msg": "You wait on hold, then spell the address twice. A taxi is on its way."
+    },
+    {
+     "id": "random",
+     "label": "Tap a random image",
+     "random": true,
+     "buttons": "Image",
+     "ok": {
+      "d": [
+       0,
+       0,
+       0
+      ],
+      "msg": "Somehow, it works. The taxi is on its way."
+     },
+     "fail": {
+      "msg": "Wrong. A new CAPTCHA appears, then another. In the end, one works. The taxi is on its way."
+     },
+     "pickText": "Your screen reader calls every image in the CAPTCHA “Image”. Pick one.",
+     "pickGroup": "The CAPTCHA",
+     "pickNoun": "image"
+    }
+   ],
+   "fig": "bd-taxi"
+  },
+  {
+   "id": "menu",
+   "time": "19:30",
+   "title": "The menu",
+   "quote": {
+    "n": 2,
+    "kind": "did-you-know",
+    "text": "Restaurants in Rome often have only handwritten menus. Two partially sighted tourists had to zoom in with their phone cameras to read them, and ordering took far too long. A QR or PDF menu would have helped.",
+    "anchor": "personal-notes"
+   },
+   "pre": {
+    "storm": "You arrive at the café. Deniz is already there and gives you a hug.",
+    "else": "You arrive at the café dripping wet. Deniz laughs and hands you a pile of napkins."
+   },
+   "text": "The waiter brings a paper menu, handwritten in curly letters. There is no braille version, no large print and no QR code.",
+   "options": [
+    {
+     "id": "deniz",
+     "label": "Ask Deniz to read it to you",
+     "d": [
+      0,
+      0,
+      -1
+     ],
+     "msg": "Deniz reads the whole menu out loud, with comments. It is sweet, but the evening is getting shorter."
+    },
+    {
+     "id": "ai",
+     "label": "Read it with an AI app",
+     "d": [
+      0,
+      1,
+      0
+     ],
+     "msg": "You hold the phone over the menu, and the AI app reads it line by line. You choose and order on your own."
+    },
+    {
+     "id": "random",
+     "label": "Point at a random line on the menu",
+     "random": true,
+     "buttons": "Line",
+     "ok": {
+      "d": [
+       0,
+       0,
+       0
+      ],
+      "msg": "Right line: a hot chocolate. Exactly what you wanted."
+     },
+     "fail": {
+      "msg": "Wrong line: a plate of anchovies. You hate anchovies. You order again and wait while Deniz eats."
+     },
+     "pickText": "The menu has lines you cannot read. Point at one.",
+     "pickGroup": "The paper menu",
+     "pickNoun": "line"
+    }
+   ],
+   "fig": "bd-menu"
+  },
+  {
+   "id": "pay",
+   "time": "21:00",
+   "title": "The bill",
+   "quote": {
+    "n": 28,
+    "text": "An “accessible” card machine in Chester, England, does not use the gestures blind people know from their phones: you swipe down instead of right. It also says every digit of your PIN out loud.",
+    "kind": "did-you-know",
+    "anchor": "personal-notes"
+   },
+   "pre": {
+    "goodchat": "The time flies. Deniz cannot believe you know last week’s match. Then Deniz asks how you use your phone, and you turn your screen reader up to full speed. Deniz laughs: “How can anyone understand that?”",
+    "else": "The time flies. Deniz asks how you use your phone, and you turn your screen reader up to full speed. Deniz laughs: “How can anyone understand that?”"
+   },
+   "text": "Then the bill comes. You want to pay. The café has an accessible card machine that talks. But its gestures are not the ones you use on your phone.",
+   "options": [
+    {
+     "id": "learn",
+     "label": "Listen to the instructions and learn the gestures",
+     "d": [
+      0,
+      0,
+      -1
+     ],
+     "msg": "Swipe down, not right. It takes a few minutes, but you pay."
+    },
+    {
+     "id": "waiter",
+     "label": "Ask the waiter to explain",
+     "d": [
+      -1,
+      0,
+      0
+     ],
+     "msg": "The waiter explains twice, over the music. You pay."
+    },
+    {
+     "id": "random",
+     "label": "Try a random gesture",
+     "random": true,
+     "buttons": "Gesture",
+     "ok": {
+      "d": [
+       0,
+       0,
+       0
+      ],
+      "msg": "Paid, first try."
+     },
+     "fail": {
+      "msg": "The machine says “You pressed 5” to the whole café. You cancel, start again, and finally pay."
+     },
+     "pickText": "The machine accepts gestures you do not know yet. Try one.",
+     "pickGroup": "The card machine",
+     "pickNoun": "gesture"
+    }
+   ],
+   "fig": "bd-bill"
+  }
+ ],
+ "fail": [
+  -2,
+  0,
+  -1
+ ],
+ "final": {
+  "time": "22:00",
+  "quote": {
+   "n": 28,
+   "text": "Blind people cannot see, but they know the visual world and can understand what is happening in an image. So an image is rarely just decoration.",
+   "anchor": "inspiration-1"
+  },
+  "text": "You head home through the wet streets. Your phone buzzes. Deniz has sent a photo, with a description they wrote themselves:",
+  "photo": {
+   "love": "“Two cups on a café table. Mine is empty because I talked too much. Same time next week?”",
+   "fell": "“Two cups on a café table. Thanks for tonight. Hope we run into each other again.”",
+   "goodbye": "“Two cups on a café table. Thanks for tonight. Get home safe.”"
+  },
+  "after": "Deniz did it without you asking.",
+  "fig": "bd-final"
+ },
+ "endings": [
+  {
+   "id": "love",
+   "min": 20,
+   "title": "Somebody to Love",
+   "text": "You ended your date with {score} out of 30. After all those years on your own, you may have found somebody to love. Deniz wants to see you again. The barriers took their share today, but not this.",
+   "artist": "Queen",
+   "fig": "bd-end-love",
+   "alt": "two smiling stickpeople with a heart between them"
+  },
+  {
+   "id": "fell",
+   "min": 16,
+   "title": "Blowin’ in the Wind",
+   "text": "You ended your date with {score} out of 30. Will there be a second date? Will Deniz text again? For now, it is all blowin’ in the wind. The barriers took more of the evening than they should have.",
+   "artist": "Bob Dylan",
+   "fig": "bd-end-wind",
+   "alt": "a worried stickperson in the wind"
+  },
+  {
+   "id": "goodbye",
+   "min": 1,
+   "title": "Hello, Goodbye",
+   "text": "You ended your date with {score} out of 30. Hello, goodbye. The barriers took most of the evening, and Deniz never met you on a good day.",
+   "artist": "The Beatles",
+   "fig": "bd-end-goodbye",
+   "alt": "a stickperson waving goodbye to another who walks away"
+  }
+ ],
+ "cost": "Barriers cost you {30 − score} points. On an accessible day, you would have ended with 30.",
+ "gameover": {
+  "E": {
+   "title": "I’m Only Sleeping",
+   "before": "It is {time}, and your energy has run out. You close your eyes “just for a minute” and fall asleep with your screen reader still talking. You sleep through the evening, and Deniz’s messages stay unread.",
+   "date": "It is {time}, and your energy has run out. You can no longer follow what Deniz is saying. You say sorry and go home early.",
+   "fig": "bd-go-sleep"
+  },
+  "T": {
+   "title": "The Long And Winding Road",
+   "before": "It is {time}, and you have run out of time. Every workaround took a little more of it. By the time you make it there, Deniz has gone home.",
+   "date": "It is {time}, and you have run out of time. Every workaround took a little more of the evening. Deniz has to go, and the date ends in a rush.",
+   "fig": "bd-go-time"
+  },
+  "C": {
+   "title": "Don’t Let Me Down",
+   "before": "It is {time}. Your shirt is covered in cartoon bananas, and now you are soaked. You lose your nerve, turn back home and text Deniz: “Sorry, something came up.” None of it was your fault.",
+   "fig": "bd-go-down"
+  }
+ },
+ "date_starts": "19:30",
+ "ui": {
+  "dyk_title": "Did you know?",
+  "dyk_link": "Read more in Notes # {n}",
+  "dyk_placement": "below the options, separate box, hidden after the choice",
+  "energy_full": "Energy is already full."
+ }
+}

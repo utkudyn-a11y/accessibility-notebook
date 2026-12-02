@@ -12,7 +12,10 @@ const FACES: Record<string, string> = {
 };
 const face = (level: string) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/>${FACES[level]}</svg>`;
 const STORIES = [
-  { href: '/stories/ux-designer/', title: "UX Designer's Choice: The New Year Rush", fig: 'role-design', w: 571, h: 485,
+  { href: '/stories/blind-date/', series: 'A User’s Journey', title: 'Blind Date', fig: 'st-blinddate', w: 751, h: 582,
+    text: 'Last year at university, and finally a date. Between you and Deniz: a dating app, an online shop, a café and a lot of barriers.',
+    meta: '10 decisions · 59,049 different paths', level: 'Hard' },
+  { href: '/stories/ux-designer/', series: 'UX Designer’s Choice', title: 'The New Year Rush', fig: 'role-design', w: 571, h: 485,
     text: 'You are the only UX designer at an online shop, six weeks before New Year. Make five decisions and see what they cost you, today and later.',
     meta: '5 decisions · 32 different paths', level: 'Easy' },
   { href: '/stories/3rd-december/', title: 'What Can We Do On This 3rd December?', fig: 'st-dec3', w: 772, h: 544,
@@ -22,8 +25,6 @@ const STORIES = [
     text: 'An intern starts corporate life, pushing the company towards accessibility while trying to get hired. Can you climb the career ladder without giving up on yourself?' },
   { title: 'A Story of A Small Business', fig: 'st-shop', w: 772, h: 537,
     text: 'A small team, low budgets, invoices still waiting to be paid… How accessible will you be on this tough journey?' },
-  { title: "A User's Journey", fig: 'st-user', w: 751, h: 503,
-    text: 'As a disabled user, use your energy, patience and time wisely. How many tasks can you complete?' },
 ];
 ---
 <Base title="Interactive Stories" description="Short interactive stories about accessibility at work and in everyday life. Make the decisions and see what they cost, today and later.">
@@ -40,7 +41,7 @@ const STORIES = [
               <div class="art"><img src={`/images/figures/${s.fig}.svg`} alt="" width={s.w} height={s.h} loading={i < 2 ? 'eager' : 'lazy'} /></div>
               <div class="text">
                 {s.href
-                  ? <h2 id={`s-${i}`}><a href={s.href}>{s.title}</a></h2>
+                  ? <h2 id={`s-${i}`}>{s.series && <span class="series">{s.series}<span class="visually-hidden">:</span> </span>}<a href={s.href}>{s.title}</a></h2>
                   : <h2 id={`s-${i}`}>{s.title}<span class="visually-hidden">, coming soon</span></h2>}
                 {s.level && <p class="level"><span class="visually-hidden">Difficulty: </span><Fragment set:html={face(s.level)} />{s.level}</p>}
                 <p class="desc">{s.text}</p>
@@ -67,6 +68,7 @@ const STORIES = [
   .text { padding: 1rem 1.15rem 1.2rem; }
   .story h2 { font-size: 1.2rem; line-height: 1.3; margin: 0 0 0.5rem; }
   .story h2 a { color: var(--ink); }
+  .series { display: block; margin-bottom: 0.15rem; font-size: var(--step--1); font-weight: 800; letter-spacing: 0.02em; color: var(--notebook); }
   /* the whole card is the link's click area; the link text stays the heading */
   .story h2 a::after { content: ''; position: absolute; inset: 0; }
   .story h2 a:hover { color: var(--notebook); }
