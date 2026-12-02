@@ -22,6 +22,7 @@ const intro = D.intro.split(' You start with ')[0];
         <img class="fig" src="/images/figures/st-blinddate.svg" alt="" width="751" height="582" />
         <p>{intro}</p>
         <p>You start with <strong>{D.start.E} energy</strong>, <strong>{D.start.C} charisma</strong> and <strong>{D.start.T} time</strong>. Keep as much of them as you can until the end of your date. If any of them reaches 0, the story ends.</p>
+        <p class="tip"><strong>Tip:</strong> {D.tip}</p>
         <div class="intro-btns">
           <button type="button" class="btn" data-continue hidden>Continue where you left off</button>
           <button type="button" class="btn" data-start>Start the story</button>
@@ -338,6 +339,7 @@ const intro = D.intro.split(' You start with ')[0];
   .game .pick { min-height: 48px; padding: 0.6rem 1rem; border: 2px solid var(--notebook); border-radius: 6px; background: #fff; color: var(--notebook); font: inherit; font-weight: 800; text-align: left; text-decoration: underline; cursor: pointer; }
   .game .pick:hover { background: #f1ebfb; }
   .game .pick:focus-visible { outline: 3px solid var(--notebook); outline-offset: 3px; }
+  .game .tip { padding: 0.6rem 0.9rem; border-left: 4px solid var(--notebook); background: #f6f2fd; }
   .game .photo { margin: 1rem 0; padding: 0.75rem 1rem; border-left: 4px solid var(--notebook); font-style: italic; }
-  @media (forced-colors: active) { .game .dyk, .game .device { border-color: CanvasText; background: Canvas; } .game .photo { border-left-color: CanvasText; } }
+  @media (forced-colors: active) { .game .dyk, .game .device { border-color: CanvasText; background: Canvas; } .game .photo, .game .tip { border-left-color: CanvasText; background: Canvas; } }
 </style>

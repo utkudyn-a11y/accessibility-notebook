@@ -682,5 +682,6 @@
   "dyk_link": "Read more in Notes # {n}",
   "dyk_placement": "below the options, separate box, hidden after the choice",
   "energy_full": "Energy is already full."
- }
+ },
+ "tip": "Doing everything yourself can cost you time. Asking for help can be socially tiring, and it can cost you energy."
 }
