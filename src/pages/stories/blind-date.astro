@@ -74,8 +74,13 @@ const intro = D.intro.split(' You start with ')[0];
   const tiersHtml = (mine: string) => `<section class="tiers" aria-labelledby="tiers-title"><h3 id="tiers-title">All endings</h3><ul>${(D as any).endings.map((e: any) =>
     `<li${e.id === mine ? ' class="mine"' : ''}><img src="/images/figures/${e.fig}.svg" alt="" /><span class="t">${esc(e.title)}<br />${RANGES[e.id]}</span>${e.id === mine ? '<span class="visually-hidden">, </span><span class="tag">Your ending</span>' : ''}</li>`).join('')}</ul></section>`;
   const outOf = `<span class="max"><span aria-hidden="true"> / </span><span class="visually-hidden"> out of </span>${ACCESSIBLE}</span>`;
-  const altText = (s: any) => { const e = G.ending(s); return `My result in ${STORY}, an interactive story on Accessibility Notebook. ${e.title}, ${e.alt}. Score: ${G.score(s)} out of ${ACCESSIBLE}. An accessible day would have been ${ACCESSIBLE}. Play at accessibilitynotebook.com/stories`; };
-  const shareText = (s: any) => `I ended my date with ${G.score(s)} out of ${ACCESSIBLE} in “Blind Date”. An accessible day would have been ${ACCESSIBLE}. Can you do better?`;
+  // a perfect score is only reachable with lucky guesses: say so instead of the cost line
+  const perfect = (s: any) => G.score(s) >= ACCESSIBLE;
+  const cardLine = (s: any) => perfect(s) ? (D as any).perfectCard.replace('{n}', String(G.luck(s))) : `An accessible day would have been ${ACCESSIBLE}.`;
+  const altText = (s: any) => { const e = G.ending(s); return `My result in ${STORY}, an interactive story on Accessibility Notebook. ${e.title}, ${e.alt}. ${perfect(s) ? `Score: ${ACCESSIBLE} out of ${ACCESSIBLE}, with ${G.luck(s)} lucky guesses.` : `Score: ${G.score(s)} out of ${ACCESSIBLE}. ${cardLine(s)}`} Play at accessibilitynotebook.com/stories`; };
+  const shareText = (s: any) => perfect(s)
+    ? `I ended my date with ${ACCESSIBLE} out of ${ACCESSIBLE} in “Blind Date”, with ${G.luck(s)} lucky guesses. On an accessible day, nobody has to guess.`
+    : `I ended my date with ${G.score(s)} out of ${ACCESSIBLE} in “Blind Date”. An accessible day would have been ${ACCESSIBLE}. Can you do better?`;
 
   // ---- Share card, drawn on a canvas (same look as the other story cards) ----
   const FONT = '"Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif';
@@ -120,7 +125,7 @@ const intro = D.intro.split(' You start with ')[0];
     const sw = x.measureText(sc).width;
     x.font = `400 56px ${FONT}`; x.fillText(`/${ACCESSIBLE}`, L + sw + 10, y); y += 70;
     x.font = `700 34px ${FONT}`;
-    for (const line of wrap(x, `An accessible day would have been ${ACCESSIBLE}.`, 520)) { x.fillText(line, L, y); y += 46; }
+    for (const line of wrap(x, cardLine(s), 520)) { x.fillText(line, L, y); y += 46; }
     const fw = 360, fh = Math.round((f.height / f.width) * fw);
     x.drawImage(f, W - L - fw, 930 - fh, fw, fh);
     x.font = `400 28px ${FONT}`; const lead = 'Play at '; x.fillText(lead, L, 1000);
@@ -193,7 +198,7 @@ const intro = D.intro.split(' You start with ')[0];
     const e = G.ending(s), score = G.score(s);
     return head('Your ending', e.title) + scene(e.fig, P(e.text.replace('{score}', String(score))))
       + `<p class="score">Your score: <strong>${score}</strong>${outOf}</p>`
-      + P((D as any).cost.replace('{30 − score}', String(ACCESSIBLE - score)), 'small')
+      + P(score >= ACCESSIBLE ? (D as any).perfect.replace('{guesses}', String(G.guesses(s))).replace('{n}', String(G.luck(s))) : (D as any).cost.replace('{30 − score}', String(ACCESSIBLE - score)), 'small')
       + tiersHtml(e.id)
       + `<section class="share" aria-labelledby="share-title"><h3 id="share-title">Share your result</h3>
           <img class="card-img" alt="" width="1080" height="1080" />

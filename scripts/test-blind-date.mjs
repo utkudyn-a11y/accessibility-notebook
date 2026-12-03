@@ -8,7 +8,7 @@ import { createEngine, LUCK } from '../src/lib/blind-date-engine.js';
 const D = JSON.parse(fs.readFileSync(new URL('../src/data/blind-date.json', import.meta.url)));
 const G = createEngine(D);
 const clone = (s) => JSON.parse(JSON.stringify(s));
-const dist = {}, over = {}, problems = [];
+const dist = {}, over = {}, problems = []; let perfect = 0; const luckAt30 = {};
 let paths = 0;
 const DECISIONS = G.scenes.filter((s) => s.options).length;
 const norm = 3 ** DECISIONS; // every policy counts equally, like the design simulator
@@ -47,6 +47,9 @@ function walk(s, p) {
     const sc = G.score(s), e = G.ending(s);
     if (!e || Number.isNaN(sc)) problems.push(['ending', sc]);
     if (!D.final.photo[e.id]) problems.push(['photo', e.id]);
+    // 30 is only reachable with luck: every random pick on the way must have been lucky
+    if (sc >= 30) { perfect++; luckAt30[`${G.luck(s)} of ${G.guesses(s)}`] = (luckAt30[`${G.luck(s)} of ${G.guesses(s)}`] || 0) + 1;
+      if (!G.luck(s)) problems.push(['perfect without luck', s.chosen]); }
     shown(s, D.final.photo[e.id] + ' ' + e.text); checkTexts(s);
     dist[sc] = (dist[sc] || 0) + p; paths++; return;
   }
@@ -76,4 +79,6 @@ console.log('paths', paths, 'problems', problems.length ? problems.slice(0, 5) :
 console.log('game over', pct(tot), Object.fromEntries(Object.entries(over).map(([k, v]) => [k, pct(v)])));
 console.log('endings', Object.fromEntries(Object.entries(tiers).map(([k, v]) => [k, pct(v)])));
 console.log('dist', JSON.stringify(Object.fromEntries(Object.entries(dist).map(([k, v]) => [k, pct(v)]))));
+console.log('paths with 30', perfect, 'lucky guesses', luckAt30);
+if (!perfect) problems.push(['30 is not reachable']);
 if (problems.length) process.exit(1);

@@ -105,5 +105,9 @@ export function createEngine(D) {
   const nightText = (s) => { const sc = scenes[s.i]; return [pickText(sc.message, s.fl), pickText(sc.sleep, s.fl)]; };
   const parcelText = (s) => pickText(scenes[s.i].msg, s.fl);
 
-  return { scenes, fresh, enter, choose, pick, next, score, ending, gameOverText, preText, nightText, parcelText };
+  // guesses: how many times the player faced four identical buttons; luck: how many of those guesses were right
+  const guesses = (s) => Object.values(s.chosen).filter((v) => String(v).includes(':')).length;
+  const luck = (s) => Object.values(s.chosen).filter((v) => String(v).endsWith(':ok')).length;
+
+  return { scenes, fresh, enter, choose, pick, next, score, ending, gameOverText, preText, nightText, parcelText, guesses, luck };
 }

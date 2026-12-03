@@ -590,10 +590,10 @@
      "ok": {
       "d": [
        0,
-       0,
+       1,
        0
       ],
-      "msg": "Paid, first try."
+      "msg": "Paid, first try. Deniz looks impressed."
      },
      "fail": {
       "msg": "The machine says “You pressed 5” to the whole café. You cancel, start again, and finally pay."
@@ -657,6 +657,8 @@
   }
  ],
  "cost": "Barriers cost you {30 − score} points. On an accessible day, you would have ended with 30.",
+ "perfect": "You made it to 30, the score of an accessible day. But it took luck: {guesses} times you faced four identical buttons, and {n} times you guessed right. On an accessible day, nobody has to guess.",
+ "perfectCard": "30 out of 30, with {n} lucky guesses.",
  "gameover": {
   "E": {
    "title": "I’m Only Sleeping",
