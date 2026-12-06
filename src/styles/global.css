@@ -114,6 +114,8 @@ body { background-color: #f1edf9; background-image: radial-gradient(circle, #d6c
 @media (forced-colors: active) { .sheet::before { border: 1px solid CanvasText; } }
 
 /* Thrown-in sheets: only on a page's first view in a session, never with reduced motion (set by a script in the page) */
+/* a tilted sheet is wider than the page: clip it so a narrow screen never scrolls sideways while sheets wait to land */
+.throw-on #main { overflow-x: clip; }
 .throw-on .sheet:not(.landed) { opacity: 0; transform: translateY(-8rem) rotate(var(--from, -6deg)); }
 .throw-on .sheet.landed { animation: sheet-land 0.9s cubic-bezier(0.2, 0.75, 0.25, 1.15) both; animation-delay: var(--d, 0ms); }
 .sheet:nth-of-type(2n) { --from: 4deg; }

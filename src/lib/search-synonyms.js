@@ -32,4 +32,8 @@ export const SYNONYMS = [
   ['meity', 'ministry of electronics and information technology'],
   ['gao', 'government accountability office'],
   ['als', 'amyotrophic lateral sclerosis'],
+  ['pdf', 'portable document format'],
+  ['itu', 'international telecommunication union'],
+  ['kpi', 'kpis', 'key performance indicator', 'key performance indicators'],
+  ['dc', 'district of columbia'],
 ];
