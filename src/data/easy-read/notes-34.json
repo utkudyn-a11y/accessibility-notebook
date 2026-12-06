@@ -1,0 +1,494 @@
+{
+  "issue": 34,
+  "intro": [
+    {
+      "icon": "c08",
+      "lines": [
+        "My name is Utku.",
+        "I write the Accessibility Notebook.",
+        "The Accessibility Notebook has news about accessibility."
+      ]
+    },
+    {
+      "icon": "c01",
+      "lines": [
+        "**Accessibility** means everyone can use something.",
+        "This includes disabled people."
+      ]
+    },
+    {
+      "icon": "c10",
+      "lines": [
+        "This page is the Easy Read version of Notebook issue number 34.",
+        "Issue number 34 came out on Sunday 6 December 2026.",
+        "This page tells you the main things in the issue.",
+        "It does not tell you everything."
+      ]
+    },
+    {
+      "icon": "c11",
+      "lines": [
+        "I want to test this page with real readers.",
+        "Please tell me what is easy and what is hard to understand."
+      ],
+      "link": {
+        "href": "/notes/34/#comments",
+        "text": "Tell me what you think"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "easy-read",
+      "title": "Easy Read Can Help Everyone",
+      "blocks": [
+        {
+          "icon": "c15",
+          "lines": [
+            "For a month, I worked on Easy Read versions of my Notebook.",
+            "**Easy Read** is a way of writing.",
+            "It uses short sentences and everyday words.",
+            "It puts a picture next to each idea.",
+            "This page is an Easy Read page."
+          ]
+        },
+        {
+          "icon": "c07",
+          "lines": [
+            "Easy Read is mainly for people with **intellectual disabilities**.",
+            "An intellectual disability makes it harder to understand information and learn new things.",
+            "I want to know if my Easy Read pages work for them.",
+            "So I sent emails to groups that work with them.",
+            "But nobody has answered yet."
+          ]
+        },
+        {
+          "icon": "c11",
+          "lines": [
+            "A blind friend of mine read my Easy Read pages.",
+            "He said they are very easy and quick to read.",
+            "He may even read them instead of the full versions."
+          ]
+        },
+        {
+          "icon": "c08",
+          "lines": [
+            "Today, many people find it hard to focus on long texts.",
+            "A ramp on the pavement is made for wheelchair users.",
+            "But it also helps people with buggies and suitcases.",
+            "I think Easy Read can help everyone in the same way."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pdf",
+      "title": "More PDF Files Have Tags, But Tags Are Not Enough",
+      "blocks": [
+        {
+          "icon": "n22",
+          "lines": [
+            "A **PDF** is a kind of document file.",
+            "You can open it on a computer or a phone."
+          ]
+        },
+        {
+          "icon": "c06",
+          "lines": [
+            "A company checked millions of PDF files on the internet.",
+            "It wanted to learn how people make PDF files today."
+          ]
+        },
+        {
+          "icon": "c16",
+          "lines": [
+            "A **screen reader** is a program that reads the screen out loud.",
+            "A screen reader needs **tags** to read a PDF file well.",
+            "Tags tell a screen reader what each part of the file is.",
+            "For example, a heading, a list or a table."
+          ]
+        },
+        {
+          "icon": "n25",
+          "lines": [
+            "Since the middle of 2025, more than half of PDF files have tags.",
+            "Every year, a few more files get tags."
+          ]
+        },
+        {
+          "icon": "c07",
+          "lines": [
+            "But tags are only a start.",
+            "The tags must also make sense and be in the right order.",
+            "They must also follow the rules for PDF files."
+          ]
+        },
+        {
+          "source": {
+            "href": "https://pdfa.org/pdf-trends-2026-what-20-million-documents-reveal-about-pdf-production-structure-and-accessibility/",
+            "text": "Read the original news on PDF Association"
+          }
+        }
+      ]
+    },
+    {
+      "id": "itu",
+      "title": "A World Organisation Wants Accessibility From The Start",
+      "blocks": [
+        {
+          "icon": "n23",
+          "lines": [
+            "The **United Nations** is a group of almost all countries in the world.",
+            "The **International Telecommunication Union** is a part of the United Nations.",
+            "It works on phones, the internet and other technology."
+          ]
+        },
+        {
+          "icon": "n04",
+          "lines": [
+            "The International Telecommunication Union wrote a document called **Resolution 175**.",
+            "It gives advice about accessible technology.",
+            "It is not a law.",
+            "Governments can use it to make their own laws.",
+            "Companies can use it to make their own rules."
+          ]
+        },
+        {
+          "icon": "c01",
+          "lines": [
+            "Now there is a new version of Resolution 175.",
+            "It asks for 2 more things:"
+          ],
+          "list": [
+            "Make products accessible from the start.",
+            "Teach people how to make things accessible."
+          ]
+        },
+        {
+          "icon": "c08",
+          "lines": [
+            "I think this document can help groups that support disabled people.",
+            "It can also help people who ask for accessibility in their company."
+          ]
+        },
+        {
+          "source": {
+            "href": "https://dig.watch/updates/itu-resolution-175-digital-accessibility",
+            "text": "Read the original news on Digital Watch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "doctor",
+      "title": "Deaf Patients Cannot Always Talk To A Doctor Online",
+      "blocks": [
+        {
+          "icon": "n10",
+          "lines": [
+            "Some companies let you see a doctor on a video call."
+          ]
+        },
+        {
+          "icon": "c07",
+          "lines": [
+            "Deaf people and people who are hard of hearing need help on these calls.",
+            "For example, a **sign language interpreter**.",
+            "A sign language interpreter turns speech into sign language.",
+            "Or **live captions**.",
+            "Live captions show the spoken words as text on the screen.",
+            "A group for equal rights says that 3 companies do not offer this help."
+          ]
+        },
+        {
+          "icon": "c05",
+          "lines": [
+            "The group took these 3 companies to court.",
+            "The group uses 2 laws of the city of Washington in the United States."
+          ]
+        },
+        {
+          "icon": "c08",
+          "lines": [
+            "But no law clearly says that online doctors must offer sign language.",
+            "So I do not know how these cases will end.",
+            "I hope for clear accessibility rules for each kind of service."
+          ]
+        },
+        {
+          "source": {
+            "href": "https://hearingreview.com/practice-building/office-services/telehealth/civil-rights-group-sues-three-telehealth-providers-over-deaf-and-hard-of-hearing-access",
+            "text": "Read the original news on Hearing Review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "articles",
+      "title": "3 Articles I Like",
+      "blocks": [
+        {
+          "heading": "Article 1: A Score For Each Accessibility Problem"
+        },
+        {
+          "icon": "n02",
+          "lines": [
+            "Soren Hamby made a **scorecard** called Manifest.",
+            "A scorecard gives points to each accessibility problem.",
+            "You give each problem 1 to 5 points on almost 20 questions.",
+            "The questions are about the law, fairness, your plans and how sure you are.",
+            "You also say how much work a fix needs.",
+            "In the end, each problem gets one score.",
+            "The score helps you choose which problem to fix first."
+          ]
+        },
+        {
+          "icon": "c08",
+          "lines": [
+            "This scorecard is hard to use when you have more than 100 problems.",
+            "But it is a good way to start a talk about what to do first.",
+            "The article has a table you can use."
+          ]
+        },
+        {
+          "source": {
+            "href": "https://www.soren.work/writing/manifest-a-weighted-accessibility-scorecard/",
+            "text": "Read article 1 by Soren Hamby"
+          }
+        },
+        {
+          "heading": "Article 2: An Easy Map Of The Rules For Accessible Websites"
+        },
+        {
+          "icon": "c05",
+          "lines": [
+            "**WCAG** are the rules for accessible websites.",
+            "The official website explains every rule in detail.",
+            "I still read it to check what each rule says.",
+            "But it is long, and it takes time to find what you need."
+          ]
+        },
+        {
+          "icon": "n24",
+          "lines": [
+            "Chris Keene made a map of these rules.",
+            "It explains each rule in simple English.",
+            "You can try good and bad examples.",
+            "It also shows which rules matter for your job.",
+            "This is a good start for beginners."
+          ]
+        },
+        {
+          "icon": "c08",
+          "lines": [
+            "I love this map."
+          ]
+        },
+        {
+          "source": {
+            "href": "https://chriskeene.me/wcag-map",
+            "text": "See article 2 by Chris Keene"
+          }
+        },
+        {
+          "heading": "Article 3: Numbers That Show How Accessible Your Product Is"
+        },
+        {
+          "icon": "n25",
+          "lines": [
+            "Silktide wrote about 12 numbers a product team should track.",
+            "These numbers show how accessible a product is."
+          ]
+        },
+        {
+          "icon": "c08",
+          "lines": [
+            "I think 12 numbers are too many.",
+            "You may spend more time on tracking than on fixing.",
+            "I would start with 4 numbers:"
+          ],
+          "list": [
+            "How many problems a tool finds",
+            "How many rules pass when a person checks",
+            "How long it takes to fix a problem",
+            "How often a new version breaks something that worked"
+          ]
+        },
+        {
+          "source": {
+            "href": "https://silktide.com/blog/12-accessibility-kpis-for-product-teams/",
+            "text": "Read article 3 on Silktide"
+          }
+        },
+        {
+          "vote": {
+            "question": 1,
+            "over": "What do you think?",
+            "ask": "Which number would you track first?",
+            "options": [
+              "How many problems a tool finds",
+              "How many rules pass when a person checks",
+              "How long it takes to fix a problem",
+              "How often a new version breaks something that worked"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "title": "How I Make The Easy Read Pages",
+      "blocks": [
+        {
+          "icon": "c15",
+          "lines": [
+            "This is how I make each Easy Read page."
+          ]
+        },
+        {
+          "icon": "c05",
+          "lines": [
+            "First, I read the European rules for Easy Read.",
+            "They come from **Inclusion Europe**.",
+            "Inclusion Europe is a group of people with intellectual disabilities and their families.",
+            "I made a list of these rules."
+          ],
+          "heading": "1. The Rules"
+        },
+        {
+          "icon": "c15",
+          "lines": [
+            "Easy Read puts a picture next to each idea.",
+            "The same idea always gets the same picture.",
+            "I drew the pictures in the stick figure style of my Notebook."
+          ],
+          "heading": "2. The Pictures"
+        },
+        {
+          "icon": "c13",
+          "lines": [
+            "**AI** is a computer program.",
+            "It can answer questions and describe pictures.",
+            "An AI program writes the first version from the full issue.",
+            "It follows my list of rules.",
+            "Each sentence has 15 words or fewer.",
+            "A small program checks the sentences."
+          ],
+          "heading": "3. The First Version"
+        },
+        {
+          "icon": "c06",
+          "lines": [
+            "Then I check every sentence myself.",
+            "This is the most important step.",
+            "Making a sentence simple can change what it means.",
+            "Once, a sentence said the opposite of the full issue.",
+            "The AI program also explained too many easy words."
+          ],
+          "heading": "4. My Check"
+        },
+        {
+          "icon": "c03",
+          "lines": [
+            "Each issue has its own Easy Read page.",
+            "The full issue has a link to it at the top."
+          ],
+          "heading": "5. The Page"
+        },
+        {
+          "icon": "c13",
+          "lines": [
+            "I wrote all the steps down for the AI program.",
+            "So every new Easy Read page follows the same rules."
+          ],
+          "heading": "6. The Same Steps Every Week"
+        },
+        {
+          "icon": "c11",
+          "lines": [
+            "Real readers must test these pages.",
+            "Easy Read only works when people with intellectual disabilities help make it.",
+            "Do you work with people with intellectual disabilities?",
+            "Or do you want to test these pages yourself?",
+            "Please tell me."
+          ],
+          "heading": "One Step Is Missing",
+          "link": {
+            "href": "/notes/34/#comments",
+            "text": "Tell me what you think"
+          }
+        }
+      ]
+    },
+    {
+      "id": "do",
+      "title": "What Can You Do?",
+      "blocks": [
+        {
+          "icon": "n22",
+          "lines": [
+            "Do you make documents?",
+            "Then you can make this promise:",
+            "“I will check that the tags in our PDF files make sense.”"
+          ]
+        },
+        {
+          "icon": "n25",
+          "lines": [
+            "Do you lead a team?",
+            "Then you can make this promise:",
+            "“I will track how long it takes us to fix accessibility problems.”"
+          ],
+          "link": {
+            "href": "/take-action/",
+            "text": "Make a promise on the Take Action page",
+            "notEasyRead": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "title": "Tell Me What You Think",
+      "blocks": [
+        {
+          "icon": "c11",
+          "lines": [
+            "I want to test this page with real readers.",
+            "Please tell me what is easy and what is hard to understand."
+          ],
+          "link": {
+            "href": "/notes/34/#comments",
+            "text": "Tell me what you think"
+          }
+        },
+        {
+          "icon": "c10",
+          "lines": [
+            "Do you want to read more?"
+          ],
+          "link": {
+            "href": "/notes/34/",
+            "text": "Read the full version of issue number 34",
+            "notEasyRead": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "title": "About This Page",
+      "menu": false,
+      "blocks": [
+        {
+          "icon": "c08",
+          "lines": [
+            "I wrote this page.",
+            "An AI program helped me with the first version.",
+            "I checked every sentence."
+          ]
+        }
+      ]
+    }
+  ]
+}

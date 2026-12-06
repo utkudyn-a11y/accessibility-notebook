@@ -263,6 +263,29 @@ const ICONS = {
     d.line(34, 70, 48, 70); d.poly([[43, 65], [48, 70], [43, 75]]);
     d.poly([[52, 88], [72, 14], [92, 88]]); d.line(60, 62, 84, 62);
   },
+  'n22-pdf': (d) => {
+    // A document with a folded corner and a tag tied to it
+    d.path('M8,8 H44 L60,24 V92 H8 Z'); d.path('M44,8 V24 H60');
+    d.line(17, 38, 50, 38); d.line(17, 52, 44, 52); d.line(17, 66, 36, 66);
+    d.path('M70,58 L81,46 L92,58 V92 H70 Z'); d.circle(81, 59, 3.2);
+    d.path('M60,36 Q74,36 79,56', { strokeWidth: 3 });
+  },
+  'n23-world': (d) => {
+    // A globe
+    d.circle(50, 50, 40); d.ellipse(50, 50, 36, 80); d.line(10, 50, 90, 50);
+    d.path('M16,30 Q50,38 84,30'); d.path('M16,70 Q50,62 84,70');
+  },
+  'n24-map': (d) => {
+    // A folded map with a pin
+    d.poly([[8, 22], [36, 12], [64, 22], [92, 12], [92, 80], [64, 90], [36, 80], [8, 90], [8, 22]]);
+    d.line(36, 12, 36, 80); d.line(64, 22, 64, 90);
+    d.path('M50,62 C40,48 38,42 38,38 A12,12 0 0 1 62,38 C62,42 60,48 50,62 Z'); d.circle(50, 38, 4);
+  },
+  'n25-chart': (d) => {
+    // A bar chart: numbers you track
+    d.line(12, 10, 12, 88); d.line(12, 88, 92, 88);
+    d.rect(22, 60, 14, 28); d.rect(44, 44, 14, 44); d.rect(66, 24, 14, 64);
+  },
 };
 
 const OUT = 'src/assets/easy-read-icons';
