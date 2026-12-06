@@ -78,6 +78,18 @@
             "But it also helps people with buggies and suitcases.",
             "I think Easy Read can help everyone in the same way."
           ]
+        },
+        {
+          "vote": {
+            "question": 1,
+            "over": "What do you think?",
+            "ask": "Would you read the Easy Read version of an issue?",
+            "options": [
+              "Yes, I would read it instead of the full version",
+              "Sometimes, when I have little time",
+              "No, I like the full version more"
+            ]
+          }
         }
       ]
     },
@@ -318,19 +330,6 @@
           "source": {
             "href": "https://silktide.com/blog/12-accessibility-kpis-for-product-teams/",
             "text": "Read article 3 on Silktide"
-          }
-        },
-        {
-          "vote": {
-            "question": 1,
-            "over": "What do you think?",
-            "ask": "Which number would you track first?",
-            "options": [
-              "How many problems a tool finds",
-              "How many rules pass when a person checks",
-              "How long it takes to fix a problem",
-              "How often a new version breaks something that worked"
-            ]
           }
         }
       ]

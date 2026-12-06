@@ -8,7 +8,7 @@ album: {"artist": "Pussy Riot", "title": "CYKA", "url": "https://open.spotify.co
 personalNoteTitle: "Easy Read And The Curb-Cut Effect"
 inDetailTitle: "How I Make The Easy Read Version Of Each Issue"
 inDetailSlug: "how-i-make-the-easy-read-version-of-each-issue"
-discussion: [{"context": "Silktide lists 12 accessibility KPIs every product team should track. I think tracking all 12 can be overwhelming, so I would start with four.", "question": "Which KPI would you track first?", "options": ["Automated issue density", "Manual audit conformance", "Mean time to remediation", "Accessibility regression rate"], "from": "inspiration-3"}]
+discussion: [{"id": "34-2", "context": "Easy Read is mainly for people with intellectual disabilities. But with our attention spans so short these days, I think it can help everyone.", "question": "Would you read the Easy Read version of an issue?", "options": ["Yes, instead of the full version", "Sometimes, when I am short on time", "No, I prefer the full version"], "from": "personal-notes"}]
 oneMinute: "inspiration-3"
 inspirationTopics: [["Resources", "Strategy"], ["Resources", "Legal & Standards"], ["Strategy"]]
 newsDates: ["2026-11-18", "2026-12-01", "2026-11-27"]
