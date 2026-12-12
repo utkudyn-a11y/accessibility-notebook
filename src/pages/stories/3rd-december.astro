@@ -43,6 +43,7 @@ import Base from '../../layouts/Base.astro';
 </Base>
 
 <script>
+  import { track } from '../../scripts/consent';
   type Fx = { money?: number; marketing?: number; impact?: number; score?: number };
   type Stats = { money: number; marketing: number; impact: number; penalty: number };
   type Choice = { label: string; real: boolean; fx: Fx; result: string; why: string };
@@ -378,6 +379,8 @@ import Base from '../../layouts/Base.astro';
     game.innerHTML = html;
     if (s.phase === 'end') showCard(s);
     if (!focus) return;
+    // a finished story counts once, when the reader reaches the end (not on a reload of the end screen)
+    if (s.phase === 'end') track('story_complete', { story: '3rd-december', score: ending(s).score, ending: ending(s).title });
     (game.querySelector('h2') as HTMLElement).focus();
     if (s.phase === 'choose') say(s.step === 0 ? `The meeting has started. ${totals(s)}` : `Your last choice: ${fxText(resultOf(s.picks, s.step - 1).fx)}. ${totals(s)}`);
     else if (s.phase === 'result') say(`${fxText(resultOf(s.picks, s.step).fx)}. ${totals(s)}`);

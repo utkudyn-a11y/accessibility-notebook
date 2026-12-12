@@ -46,6 +46,7 @@ const intro = D.intro.split(' You start with ')[0];
 <script>
   import D from '../../data/blind-date.json';
   import { createEngine, LUCK, ACCESSIBLE } from '../../lib/blind-date-engine.js';
+  import { track } from '../../scripts/consent';
   const G = createEngine(D as any);
   const SC = G.scenes as any[];
   const NIGHT = SC.findIndex((s) => s.kind === 'night');
@@ -218,6 +219,8 @@ const intro = D.intro.split(' You start with ')[0];
     game.innerHTML = html(s);
     if (s.phase === 'end') showCard(s);
     if (!focus) return;
+    // a finished story counts once, when the reader reaches the end (not on a reload of the end screen)
+    if (s.phase === 'end') track('story_complete', { story: 'blind-date', score: G.score(s), ending: G.ending(s).title });
     (game.querySelector('h2') as HTMLElement).focus();
     if (s.phase === 'choose') say(s.soak ? `${fxText(s.soak)}. ${totals(s)}` : s.i === 0 ? `The story has started. ${totals(s)}` : totals(s));
     else if (s.phase === 'result' || s.phase === 'night' || s.phase === 'parcel') say(`${fxText(s.last.fx)}. ${totals(s)}`);

@@ -1,3 +1,4 @@
+import { track } from './consent';
 // Discussion Corner voting, shared by the home page card and the questions under each issue.
 // Votes are stored by the Pages Function in functions/api/votes.js.
 export type Q = { id: string; n: number; date: string; dateText: string; issue: string; comments: string; context: string; question: string; options: string[]; isNew?: boolean };
@@ -84,6 +85,7 @@ export const createVoter = (body: HTMLElement, o: Opts) => {
       if (!res.ok) throw new Error(String(res.status));
       const data: Res = await res.json();
       store.set(q.id, option);
+      track('vote', { question: q.id, option });
       renderResults(q, data, option, true);
     } catch {
       btn.removeAttribute('aria-disabled');

@@ -1,14 +1,78 @@
 ---
 import Base from '../layouts/Base.astro';
 import { render } from '../lib/issues.js';
+import { GA_MEASUREMENT_ID } from '../consts.js';
 import privacy from '../content/site/privacy.md?raw';
+// Google Analytics names its second cookie after the measurement ID
+const gaCookie = `_ga_${GA_MEASUREMENT_ID.replace('G-', '')}`;
 ---
-<Base title="Privacy" description="What Accessibility Notebook keeps about you: almost nothing. No ads, no tracking, no cookies for readers.">
+<Base title="Privacy And Cookies" description="What Accessibility Notebook keeps about you, which cookies it uses and how to change your choice. No ads; analytics cookies only if you say yes.">
   <div class="wrap page reading">
     <div class="sheet">
-    <h1>Privacy</h1>
+    <h1>Privacy And Cookies</h1>
     <div class="prose" set:html={render(privacy)} />
+    <section class="prose" aria-labelledby="cookies">
+      <h2 id="cookies">Cookies And Your Choice</h2>
+      <p>Analytics cookies are set only after you say yes. These are the tools I use now and the cookies they set:</p>
+      <div class="tablebox" role="region" aria-label="Analytics cookies" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Cookie</th><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Kept for</th></tr></thead>
+        <tbody>
+          <tr><td><span class="mono">_ga</span></td><td>Google Analytics</td><td>Tells one visitor from another, without your name</td><td>Up to 2 years</td></tr>
+          <tr><td><span class="mono">{gaCookie}</span></td><td>Google Analytics</td><td>Keeps track of your current visit</td><td>Up to 2 years</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>None of these tools is used for ads, and I do not sell or share what they collect. Their providers may process this data outside Turkey and the European Union. About Google Analytics: it does not keep your IP address, its advertising features are off, and you can read <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>.</p>
+      <p>When I add or change a tool, I update this list. If a change matters for your choice, I ask you again.</p>
+      <p>If you say no, the site works exactly the same. If you change your mind later, the analytics cookies are deleted from this site.</p>
+      <div class="choice" data-consent-panel hidden>
+        <p><strong>Your choice:</strong> <span data-consent-now>Not chosen yet</span></p>
+        <div class="actions">
+          <button type="button" data-set="yes">Allow analytics</button>
+          <button type="button" data-set="no">Turn analytics off</button>
+        </div>
+        <p role="status" class="saved"></p>
+      </div>
+      <noscript><p>Analytics with cookies needs JavaScript. With JavaScript off, it never runs.</p></noscript>
+    </section>
     </div>
   </div>
 </Base>
-<style>.page { padding-top: 2.5rem; }</style>
+
+<script>
+  import { getConsent, setConsent } from '../scripts/consent';
+  const panel = document.querySelector<HTMLElement>('[data-consent-panel]');
+  if (panel) {
+    const now = panel.querySelector<HTMLElement>('[data-consent-now]')!;
+    const saved = panel.querySelector<HTMLElement>('.saved')!;
+    const show = () => {
+      const c = getConsent();
+      now.textContent = c === 'yes' ? 'Analytics is on' : c === 'no' ? 'Analytics is off' : 'Not chosen yet';
+    };
+    panel.hidden = false;
+    show();
+    panel.querySelectorAll<HTMLButtonElement>('[data-set]').forEach((b) => b.addEventListener('click', () => {
+      setConsent(b.dataset.set === 'yes' ? 'yes' : 'no');
+      show();
+      saved.textContent = b.dataset.set === 'yes' ? 'Saved. Analytics is on.' : 'Saved. Analytics is off, and its cookies are deleted.';
+      document.querySelector<HTMLElement>('.consent')?.setAttribute('hidden', '');
+    }));
+  }
+</script>
+
+<style>
+  .page { padding-top: 2.5rem; }
+  .tablebox { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: var(--step--1); }
+  th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--rule); }
+  .mono { font-family: ui-monospace, Consolas, monospace; white-space: nowrap; }
+  .choice { background: var(--tint); border: 2px solid var(--rule); border-radius: 10px; padding: 1rem 1.25rem; margin-top: 1.5rem; }
+  .choice[hidden] { display: none; }
+  .choice p { margin: 0 0 0.75rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .actions button { font: inherit; font-weight: 800; min-height: 44px; padding: 0.5rem 1.1rem; border: 2px solid var(--notebook); border-radius: 999px; background: #fff; color: var(--notebook); cursor: pointer; }
+  .actions button:hover { background: var(--notebook); color: #fff; }
+  .saved:empty { display: none; }
+  .saved { margin: 0.75rem 0 0; }
+</style>

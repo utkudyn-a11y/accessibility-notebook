@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import BackToTop from '../components/BackToTop.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 // Preloading the fonts lets text appear in its final font right away, so the page does not jump when they load.
 import font400 from '@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-400-normal.woff2?url';
 import font700 from '@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-700-normal.woff2?url';
@@ -84,6 +85,7 @@ const ld = jsonLd ?? {
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <CookieConsent />
     <Header />
     <main id="main" tabindex="-1">
       <slot />

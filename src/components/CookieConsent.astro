@@ -1,0 +1,62 @@
+---
+// Cookie choice for analytics. Nothing is loaded or sent until the reader says yes (src/scripts/consent.ts).
+// The banner sits in the page flow at the top, not fixed over the content, so it never hides what has focus (WCAG 2.4.11).
+// Without JavaScript there is no banner and no analytics cookies.
+import { GA_MEASUREMENT_ID } from '../consts.js';
+---
+<section class="consent" aria-label="Cookie choice" data-ga={GA_MEASUREMENT_ID} hidden>
+  <div class="wrap inner">
+    <div class="ask">
+      <p class="ask-q"><strong>Can I count your visit with analytics cookies?</strong></p>
+      <p>They help me see which pages and stories are useful to readers. No ads, no selling. If you say no, nothing changes for you. <a href="/privacy/#cookies">Privacy and cookies</a></p>
+      <div class="actions">
+        <button type="button" data-consent="yes">Yes, allow analytics</button>
+        <button type="button" data-consent="no">No, thanks</button>
+      </div>
+    </div>
+    <div class="done" hidden>
+      <p role="status" class="saved"></p>
+      <button type="button" data-consent-close>Close</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { getConsent, setConsent } from '../scripts/consent';
+
+  const box = document.querySelector<HTMLElement>('.consent');
+  if (box && !getConsent()) {
+    box.hidden = false;
+    const ask = box.querySelector<HTMLElement>('.ask')!;
+    const done = box.querySelector<HTMLElement>('.done')!;
+    box.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const yes = b.dataset.consent === 'yes';
+        setConsent(yes ? 'yes' : 'no');
+        ask.hidden = true;
+        done.hidden = false;
+        box.querySelector<HTMLElement>('.saved')!.textContent = yes
+          ? 'Thank you. Analytics is on. You can change this anytime on the Privacy page.'
+          : 'Saved. Analytics stays off. You can change this anytime on the Privacy page.';
+        done.querySelector<HTMLButtonElement>('[data-consent-close]')!.focus();
+      }));
+    box.querySelector('[data-consent-close]')!.addEventListener('click', () => {
+      box.hidden = true;
+      document.getElementById('main')?.focus();
+    });
+  }
+</script>
+
+<style>
+  .consent { background: var(--tint); border-bottom: 2px solid var(--rule); }
+  .consent[hidden], .ask[hidden], .done[hidden] { display: none; }
+  .inner { padding-block: 1rem; }
+  .ask, .done { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
+  p { margin: 0; max-width: 62ch; }
+  .ask-q { flex-basis: 100%; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  /* both answers look the same, so saying no is as easy as saying yes */
+  button { font: inherit; font-weight: 800; min-height: 44px; padding: 0.5rem 1.1rem; border: 2px solid var(--notebook); border-radius: 999px; background: #fff; color: var(--notebook); cursor: pointer; }
+  button:hover { background: var(--notebook); color: #fff; }
+  @media (forced-colors: active) { button { border-color: ButtonText; } }
+</style>
