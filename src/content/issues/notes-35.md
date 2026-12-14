@@ -8,7 +8,7 @@ album: {"artist": "Isaiah Rashad", "title": "IT’S BEEN AWFUL", "url": "https:/
 personalNoteTitle: "A Glass Door At The Eye Clinic"
 inDetailTitle: "My All-Time Favorite Disability Campaign Films"
 inDetailSlug: "my-all-time-favorite-disability-campaign-films"
-discussion: [{"context": "W3C explains that under ATAG, authoring tools should help people create accessible content, for example by asking for alt text or flagging problems before publishing.", "question": "Should these accessibility checks stop content from being published?", "options": ["Yes, block it until it is fixed", "No, warn me but let me publish"], "from": "inspiration-3"}]
+discussion: [{"context": "Authoring tools are the tools we use to create content, like a CMS, a blog editor or a social media app. W3C says these tools should help us make accessible content. For example, by asking for alt text when you add an image, or warning you about missing headings before you publish.", "question": "Should these tools stop you from publishing until the accessibility problems are fixed?", "options": ["Yes, block it until it is fixed", "No, warn me but let me publish"], "from": "inspiration-3"}]
 oneMinute: "inspiration-2"
 inspirationTopics: [["AI", "Development"], ["AI", "Disability & Stories"], ["Legal & Standards", "Resources"]]
 newsDates: ["2026-12-03", "2026-10-21", "2026-11-29"]
