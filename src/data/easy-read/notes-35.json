@@ -1,0 +1,512 @@
+{
+  "issue": 35,
+  "intro": [
+    {
+      "icon": "c08",
+      "lines": [
+        "My name is Utku.",
+        "I write the Accessibility Notebook.",
+        "The Accessibility Notebook has news about accessibility."
+      ]
+    },
+    {
+      "icon": "c01",
+      "lines": [
+        "**Accessibility** means everyone can use something.",
+        "This includes disabled people."
+      ]
+    },
+    {
+      "icon": "c10",
+      "lines": [
+        "This page is the Easy Read version of Notebook issue number 35.",
+        "Issue number 35 came out on Monday 14 December 2026.",
+        "This page tells you the main things in the issue.",
+        "It does not tell you everything."
+      ]
+    },
+    {
+      "icon": "c11",
+      "lines": [
+        "I want to test this page with real readers.",
+        "Please tell me what is easy and what is hard to understand."
+      ],
+      "link": {
+        "href": "/notes/35/#comments",
+        "text": "Tell me what you think"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "glass-door",
+      "title": "I Walked Into A Glass Door At My Eye Doctor",
+      "blocks": [
+        {
+          "icon": "c08",
+          "lines": [
+            "I have **glaucoma**.",
+            "Glaucoma is an eye disease.",
+            "It can make your eyes see less well.",
+            "So I go to my eye doctor again and again."
+          ]
+        },
+        {
+          "icon": "n11",
+          "lines": [
+            "My eye doctor has a clinic, but not in a hospital.",
+            "The clinic is in a big office building.",
+            "Many other people work in this building too.",
+            "For example, lawyers.",
+            "This building is not very accessible."
+          ]
+        },
+        {
+          "icon": "n26",
+          "lines": [
+            "On my last visit, there was a new glass door at the entrance.",
+            "The door slides to the side.",
+            "But I did not see it.",
+            "I walked into the door."
+          ]
+        },
+        {
+          "icon": "c07",
+          "lines": [
+            "People come to this building to have their eyes checked.",
+            "Many of them cannot see very well.",
+            "A glass door that is hard to see is a bad idea here.",
+            "Eye doctors should know more about accessibility."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apple",
+      "title": "Why Did A Disability Film From Apple Get It Wrong?",
+      "blocks": [
+        {
+          "icon": "c02",
+          "lines": [
+            "The **International Day of Persons with Disabilities** is on 3 December every year.",
+            "On this day, many companies share films about disabled people."
+          ]
+        },
+        {
+          "icon": "n27",
+          "lines": [
+            "This year, the company Apple made a short film.",
+            "The film is called All Day Long.",
+            "It shows disabled parents and their children.",
+            "The children make a mess when the parent cannot see or hear them.",
+            "Then the parent uses Apple technology to find the mess and clean up."
+          ]
+        },
+        {
+          "icon": "c11",
+          "lines": [
+            "Sheri Byrne-Haber wrote about the film.",
+            "She says the film shows disabled parents in the wrong way.",
+            "In the film, the technology only helps after something goes wrong.",
+            "It does not show disabled parents who are in charge of their children."
+          ]
+        },
+        {
+          "icon": "c07",
+          "lines": [
+            "Many people already think disabled people cannot be good parents.",
+            "Sheri Byrne-Haber wants films to show that disabled people can live on their own.",
+            "The films should show them with respect."
+          ]
+        },
+        {
+          "icon": "c08",
+          "lines": [
+            "It is very hard to make a good film for this day.",
+            "So I wrote about my favourite films about disabled people.",
+            "You can find them at the end of this page."
+          ]
+        },
+        {
+          "source": {
+            "href": "https://www.sheribyrnehaber.com/why-apples-idpd-2026-video-was-a-complete-miss-for-me-this-year/",
+            "text": "Read the original article by Sheri Byrne-Haber"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fingerprint",
+      "title": "Teachers Whose Fingerprints A Machine Cannot Read",
+      "blocks": [
+        {
+          "icon": "n23",
+          "lines": [
+            "The **World Bank** gives money to countries for big projects.",
+            "It has a project for schools in Punjab.",
+            "Punjab is a part of Pakistan."
+          ]
+        },
+        {
+          "icon": "n28",
+          "lines": [
+            "A school in Punjab has a **fingerprint reader**.",
+            "A fingerprint reader is a machine that checks your finger.",
+            "Teachers put a finger on the machine every day.",
+            "This shows that they came to school."
+          ]
+        },
+        {
+          "icon": "c07",
+          "lines": [
+            "But the machine needs clear fingerprints.",
+            "Many people in Punjab do hard work with their hands.",
+            "Some teachers do this work too.",
+            "For example, on farms or washing dishes.",
+            "Over the years, this work wears down their fingerprints.",
+            "Some people have also lost a hand or a finger.",
+            "So the machine cannot read their fingers."
+          ]
+        },
+        {
+          "icon": "c08",
+          "lines": [
+            "The machine expects every body to be the same.",
+            "So disabled people become invisible to it."
+          ]
+        },
+        {
+          "source": {
+            "href": "https://www.disabilityculturelab.org/posts/the-fingerprint-that-could-not-clock-in-how-world-bank-biometric-standards-disable-teachers-in-punjab",
+            "text": "Read the original article on Disability Culture Lab"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lawsuits",
+      "title": "More People Go To Court Over Websites That Are Not Accessible",
+      "blocks": [
+        {
+          "icon": "c05",
+          "lines": [
+            "The **Americans with Disabilities Act** is a law in the United States.",
+            "It protects the rights of disabled people."
+          ]
+        },
+        {
+          "icon": "c03",
+          "lines": [
+            "Disabled people use this law when a website is not accessible.",
+            "They take the company to court.",
+            "In 2025, there were thousands of these court cases.",
+            "This year, there are even more."
+          ]
+        },
+        {
+          "icon": "c08",
+          "lines": [
+            "Why are there more court cases?",
+            "Maybe more people know their rights now.",
+            "And it is easier to find out about the law."
+          ]
+        },
+        {
+          "icon": "c07",
+          "lines": [
+            "Many websites are made from a **template**.",
+            "A template is a ready-made design for a website.",
+            "People often go to court over these websites.",
+            "Sometimes the template is accessible.",
+            "But a small change can break it."
+          ]
+        },
+        {
+          "source": {
+            "href": "https://bnonews.com/index.php/2026/11/website-accessibility-lawsuits-hit-record-levels-and-template-sites-are-frequent-targets/",
+            "text": "Read the original news on BNO News"
+          }
+        }
+      ]
+    },
+    {
+      "id": "articles",
+      "title": "3 Articles I Like",
+      "blocks": [
+        {
+          "heading": "Article 1: Can AI Make Accessible Forms?"
+        },
+        {
+          "icon": "c13",
+          "lines": [
+            "**AI** is a computer program.",
+            "It can answer questions and describe pictures.",
+            "Some AI programs can write computer code.",
+            "You tell the AI program what you want.",
+            "This is called a **prompt**."
+          ]
+        },
+        {
+          "icon": "n12",
+          "lines": [
+            "A study asked AI programs to make parts of a **form**.",
+            "A form is a part of a website where you fill in information.",
+            "For example, a button, a switch or a slider."
+          ]
+        },
+        {
+          "icon": "c06",
+          "lines": [
+            "The study found that some AI programs make more accessible code than others.",
+            "Asking for accessibility in the prompt did not help.",
+            "Sometimes it even made the code worse.",
+            "Buttons were mostly fine.",
+            "Switches and sliders had the most problems."
+          ]
+        },
+        {
+          "icon": "c08",
+          "lines": [
+            "So choose your AI program with care.",
+            "Do not expect a prompt to fix accessibility.",
+            "Always check the code yourself."
+          ]
+        },
+        {
+          "source": {
+            "href": "https://make4all.org/wp-content/uploads/prompt_and_circumstance-2.pdf",
+            "text": "Read article 1 on Make4All"
+          }
+        },
+        {
+          "heading": "Article 2: Using AI As A Blind Person"
+        },
+        {
+          "icon": "n29",
+          "lines": [
+            "**Alt text** is a short text that describes a picture.",
+            "A screen reader reads it out loud.",
+            "A **screen reader** is a program that reads the screen out loud."
+          ]
+        },
+        {
+          "icon": "c13",
+          "lines": [
+            "AI programs can write alt text.",
+            "But this alt text is often not good.",
+            "If nobody checks it, it can tell blind people the wrong thing."
+          ]
+        },
+        {
+          "icon": "c16",
+          "lines": [
+            "The article also gives tips for writing prompts.",
+            "For example:"
+          ],
+          "list": [
+            "Keep your prompt simple.",
+            "Say what you want, not what you do not want.",
+            "Sometimes keep it general, sometimes give details."
+          ]
+        },
+        {
+          "icon": "c08",
+          "lines": [
+            "I use AI to help me write alt text.",
+            "I added these tips to my own steps for the AI program."
+          ]
+        },
+        {
+          "source": {
+            "href": "https://stuff.interfree.ca/2026/09/05/ai-prompting-from-a-blindness-perspective.html",
+            "text": "Read article 2 on Sam’s Stuff"
+          }
+        },
+        {
+          "heading": "Article 3: Tools That Help Everyone Make Accessible Websites"
+        },
+        {
+          "icon": "c03",
+          "lines": [
+            "Many people use tools to make websites and posts.",
+            "For example, a tool for writing blog posts."
+          ]
+        },
+        {
+          "icon": "c05",
+          "lines": [
+            "There are rules for these tools.",
+            "The rules say the tools should help people make accessible content.",
+            "For example, a tool can ask you for alt text.",
+            "Or it can warn you about a problem before you share your post.",
+            "The group that writes **WCAG** also wrote these rules.",
+            "**WCAG** are the rules for accessible websites."
+          ]
+        },
+        {
+          "icon": "c08",
+          "lines": [
+            "Very many people make content with these tools.",
+            "So better tools can make a big part of the internet more accessible.",
+            "This group does not write many articles about accessibility.",
+            "I am happy that they wrote this one."
+          ]
+        },
+        {
+          "vote": {
+            "question": 1,
+            "over": "What do you think?",
+            "ask": "Should these tools stop you from sharing your content until you fix the problems?",
+            "options": [
+              "Yes, stop me until I fix the problem",
+              "No, warn me but let me share it"
+            ]
+          }
+        },
+        {
+          "source": {
+            "href": "https://www.w3.org/blog/2026/the-multiplier-effect-how-authoring-tools-can-transform-web-accessibility/",
+            "text": "Read article 3 on the World Wide Web Consortium website"
+          }
+        }
+      ]
+    },
+    {
+      "id": "films",
+      "title": "My Favourite Films About Disabled People",
+      "blocks": [
+        {
+          "icon": "n27",
+          "lines": [
+            "These are my 5 favourite films about disabled people.",
+            "Each film is short."
+          ],
+          "link": {
+            "href": "/notes/35/#in-detail",
+            "text": "Watch all 5 films",
+            "notEasyRead": true
+          }
+        },
+        {
+          "heading": "1. Assume That I Can",
+          "icon": "c02",
+          "lines": [
+            "People often think disabled people cannot do things.",
+            "This film shows how these ideas can come true.",
+            "Its message is: if you believe I can, maybe I will.",
+            "I like the word maybe.",
+            "Disabled people do not have to prove anything."
+          ]
+        },
+        {
+          "heading": "2. Rick Hansen Foundation",
+          "icon": "n14",
+          "lines": [
+            "This film is based on a true story.",
+            "A wheelchair user climbs up the stairs with his arms.",
+            "There is no music in the film.",
+            "In the end, he gets to the top.",
+            "The message is: he can do it, but he should not have to.",
+            "The film does not show him as weak.",
+            "It shows why we need accessible places."
+          ]
+        },
+        {
+          "heading": "3. WeThe15",
+          "icon": "c01",
+          "lines": [
+            "This film was made for the **Paralympic Games**.",
+            "The Paralympic Games are big sports games for disabled people.",
+            "The film shows disabled people having fun in everyday life.",
+            "It does not tell a sad story.",
+            "It just makes you smile."
+          ]
+        },
+        {
+          "heading": "4. FIAT Engelsiz Hareket",
+          "icon": "c07",
+          "lines": [
+            "This is a film from Türkiye.",
+            "It shows everyday barriers for disabled people.",
+            "For example, high steps, buses and no sign language.",
+            "Then the car company FIAT shows its own solutions.",
+            "I often use this film when I teach about accessibility."
+          ]
+        },
+        {
+          "heading": "5. Turkish Airlines",
+          "icon": "c08",
+          "lines": [
+            "This is also a film from Türkiye.",
+            "It shows Necdet Turhan.",
+            "He is a blind mountain climber.",
+            "After this film, many news stories told his story.",
+            "I think this helped families of disabled people see what is possible."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "do",
+      "title": "What Can You Do?",
+      "blocks": [
+        {
+          "icon": "n29",
+          "lines": [
+            "Do you write texts or posts?",
+            "Then you can make this promise:",
+            "“I will review every AI-generated alt text before I publish it.”"
+          ],
+          "link": {
+            "href": "/take-action/",
+            "text": "Make a promise on the Take Action page",
+            "notEasyRead": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "title": "Tell Me What You Think",
+      "blocks": [
+        {
+          "icon": "c11",
+          "lines": [
+            "I want to test this page with real readers.",
+            "Please tell me what is easy and what is hard to understand."
+          ],
+          "link": {
+            "href": "/notes/35/#comments",
+            "text": "Tell me what you think"
+          }
+        },
+        {
+          "icon": "c10",
+          "lines": [
+            "Do you want to read more?"
+          ],
+          "link": {
+            "href": "/notes/35/",
+            "text": "Read the full version of issue number 35",
+            "notEasyRead": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "title": "About This Page",
+      "menu": false,
+      "blocks": [
+        {
+          "icon": "c08",
+          "lines": [
+            "I wrote this page.",
+            "An AI program helped me with the first version.",
+            "I checked every sentence."
+          ]
+        }
+      ]
+    }
+  ]
+}

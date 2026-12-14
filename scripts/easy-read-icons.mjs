@@ -286,6 +286,33 @@ const ICONS = {
     d.line(12, 10, 12, 88); d.line(12, 88, 92, 88);
     d.rect(22, 60, 14, 28); d.rect(44, 44, 14, 44); d.rect(66, 24, 14, 64);
   },
+  'n26-glass-door': (d) => {
+    // A figure bumping into a glass door: door frame, shine lines, the figure right behind it
+    d.rect(22, 6, 56, 88); d.line(26, 94, 74, 94, { strokeWidth: 3 });
+    d.line(64, 40, 72, 48, { strokeWidth: 3 }); d.line(64, 52, 72, 60, { strokeWidth: 3 });
+    d.fig(50, 26, 6, CHEER);
+    d.line(6, 16, 14, 20, { strokeWidth: 3 }); d.line(4, 28, 13, 28, { strokeWidth: 3 });
+    d.line(94, 16, 86, 20, { strokeWidth: 3 }); d.line(96, 28, 87, 28, { strokeWidth: 3 });
+  },
+  'n27-film': (d) => {
+    // A film clapperboard
+    d.rect(12, 40, 76, 50);
+    d.path('M12,40 L84,22 L88,34', { roughness: 0.5 }); d.line(12, 40, 14, 28); d.line(14, 28, 84, 10); d.line(84, 10, 84, 22);
+    d.line(30, 23, 36, 35); d.line(50, 18, 56, 30); d.line(70, 13, 76, 25);
+    d.path('M42,54 L64,65 L42,76 Z');
+  },
+  'n28-fingerprint': (d) => {
+    // A fingerprint: nested arches
+    d.path('M24,84 C14,60 18,22 50,16 C82,22 86,60 76,84');
+    d.path('M34,86 C26,64 28,32 50,28 C72,32 74,64 66,86');
+    d.path('M44,88 C38,70 38,42 50,40 C62,42 62,70 56,88');
+    d.line(50, 52, 50, 88);
+  },
+  'n29-alt-text': (d) => {
+    // A picture (mountain and sun) with lines of text under it
+    d.rect(14, 8, 72, 50); d.poly([[18, 54], [40, 28], [56, 46], [66, 36], [82, 54]]); d.circle(70, 22, 6);
+    d.line(14, 72, 86, 72); d.line(14, 86, 64, 86);
+  },
 };
 
 const OUT = 'src/assets/easy-read-icons';
