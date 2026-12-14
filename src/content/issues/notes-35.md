@@ -8,11 +8,11 @@ album: {"artist": "Isaiah Rashad", "title": "IT’S BEEN AWFUL", "url": "https:/
 personalNoteTitle: "A Glass Door At The Eye Clinic"
 inDetailTitle: "My All-Time Favorite Disability Campaign Films"
 inDetailSlug: "my-all-time-favorite-disability-campaign-films"
-discussion: [{"context": "W3C explains that under ATAG, authoring tools should help people create accessible content, for example by asking for alt text or flagging problems before publishing.", "question": "Should these accessibility checks stop content from being published?", "options": ["Yes, block it until it is fixed", "No, warn me but let me publish", "Block only serious issues"], "from": "inspiration-3"}]
+discussion: [{"context": "W3C explains that under ATAG, authoring tools should help people create accessible content, for example by asking for alt text or flagging problems before publishing.", "question": "Should these accessibility checks stop content from being published?", "options": ["Yes, block it until it is fixed", "No, warn me but let me publish"], "from": "inspiration-3"}]
 oneMinute: "inspiration-2"
 inspirationTopics: [["AI", "Development"], ["AI", "Disability & Stories"], ["Legal & Standards", "Resources"]]
 newsDates: ["2026-12-03", "2026-10-21", "2026-11-29"]
-pledges: [{"role": "Development", "text": "I will compare AI models on accessibility before choosing one", "from": "inspiration-1"}, {"role": "Authoring", "text": "I will review every AI-generated alt text before I publish it", "from": "inspiration-2"}]
+pledges: [{"role": "Authoring", "text": "I will review every AI-generated alt text before I publish it", "from": "inspiration-2"}]
 ---
 
 <!-- section:personal-notes -->
