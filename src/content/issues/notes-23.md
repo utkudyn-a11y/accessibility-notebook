@@ -7,7 +7,7 @@ cover: "/images/notes-23-cover.jpg"
 album: {"artist": "Jorja Smith", "title": "What Are The Odds", "url": "https://open.spotify.com/intl-tr/album/53Rf76kJAhJNtyrxLgKTRa"}
 linkedinUrl: "https://www.linkedin.com/pulse/notes-23-am-i-disabled-robot-utku-demiryakan-j6xlf/"
 personalNoteTitle: "A CAPTCHA I Can't See: Booking a Schengen Visa Appointment"
-inDetailTitle: "Bonus: What W3C Says on CAPTCHAs?"
+inDetailTitle: "What W3C Says on CAPTCHAs?"
 inDetailSlug: "what-w3c-says-on-captchas"
 inspirationTopics: [["Legal & Standards", "Design"], ["Resources", "Strategy"], ["Testing"]]
 newsDates: ["2026-08-21", "2026-08-14", "2026-08-12"]
@@ -66,7 +66,7 @@ Source: [Chris Young](https://a11yblog.com/2026/08/18/does-this-menu-work-with-k
 Chris Young clearly exemplifies visible focus and focus order criteria with videos in the article. The number of issues also surprised me, by the way. Why is this happening? 'Only 5% of Frontend jobs mention WCAG, we have an issue.'
 
 <!-- section:in-detail -->
-## Bonus: What W3C Says on CAPTCHAs?
+## What W3C Says on CAPTCHAs?
 
 Source: [W3C](https://www.w3.org/TR/turingtest/)
 
