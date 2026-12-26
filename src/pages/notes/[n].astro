@@ -6,6 +6,7 @@ import IssueDiscussion from '../../components/IssueDiscussion.astro';
 import { getIssues, render, formatDate } from '../../lib/issues.js';
 import { articleLd } from '../../lib/ld.js';
 import { webp } from '../../lib/images.js';
+import { BUTTONDOWN_USER } from '../../consts.js';
 import { hasEasyRead, easyReadIcon } from '../../lib/easy-read.js';
 
 export function getStaticPaths() {
@@ -33,6 +34,7 @@ const sections = ORDER.filter((k) => issue.sections[k]).map((k) => ({ key: k, ..
       {easyRead && (
         <p class="er-link"><span class="er-link-icon" set:html={easyReadIcon('c15')} /><a href={easyRead}>Read this issue in Easy Read</a></p>
       )}
+      <p class="sub-link"><a href={`https://buttondown.com/${BUTTONDOWN_USER}`} data-place="issue-top">Get each issue by email</a></p>
     </header>
     <picture>
       {cover && <source type="image/webp" srcset={cover.srcset} sizes="(min-width: 56rem) 52rem, calc(100vw - 2rem)" />}
@@ -82,6 +84,8 @@ const sections = ORDER.filter((k) => issue.sections[k]).map((k) => ({ key: k, ..
   .er-link-icon :global(svg) { width: 100%; height: 100%; display: block; }
   .er-link a { display: inline-flex; align-items: center; min-height: 44px; }
   @media (forced-colors: active) { .er-link-icon { color: CanvasText; } }
+  .sub-link { margin: 0.5rem 0 1rem; font-weight: 700; }
+  .sub-link a { display: inline-flex; align-items: center; min-height: 44px; }
   .cover { display: block; width: min(100%, 52rem); border-radius: 10px; border: 1px solid var(--rule); margin: 0.5rem 0 2rem; }
   .album { color: var(--ink-soft); }
   .news-item, .album { scroll-margin-top: 1rem; }

@@ -76,5 +76,5 @@ document.addEventListener('submit', (e) => {
 });
 document.addEventListener('click', (e) => {
   const a = (e.target as HTMLElement).closest?.('a[href*="buttondown.com/accessibility-notebook"]');
-  if (a) track('subscribe_click', { place: a.closest('footer') ? 'footer' : 'page' });
+  if (a) track('subscribe_click', { place: a.getAttribute('data-place') ?? (a.closest('footer') ? 'footer' : 'page') });
 });
