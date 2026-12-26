@@ -1,0 +1,82 @@
+---
+// All Easy Read versions in one place. It lists every file in src/data/easy-read/, so a new one appears by itself.
+import Base from '../layouts/Base.astro';
+import { getEasyReads, easyReadIcon } from '../lib/easy-read.js';
+import { formatDate } from '../lib/issues.js';
+const reads = getEasyReads().sort((a, b) => b.issue - a.issue);
+const square = (n, small = false) => `/images/squares/notes-${String(n).padStart(2, '0')}${small ? '-320' : ''}.webp`;
+const SIZES = '(max-width: 40rem) 6.5rem, (max-width: 64rem) 45vw, 21rem';
+---
+<Base title="Easy Read" description="Easy Read versions of Accessibility Notebook issues. Short sentences, simple words and pictures.">
+  <div class="wrap page">
+    <div class="sheet">
+      <header class="reading">
+        <h1>Easy Read</h1>
+        <div class="intro">
+          <span class="icon" set:html={easyReadIcon('c10')} />
+          <div>
+            <p>Easy Read is a way to write with short sentences and simple words.</p>
+            <p>Every sentence has a picture next to it.</p>
+            <p>This page has all the Easy Read issues.</p>
+            <p>Pick an issue to read it.</p>
+          </div>
+        </div>
+        <div class="intro">
+          <span class="icon" set:html={easyReadIcon('c01')} />
+          <div>
+            <p>I write these pages with the help of AI.</p>
+            <p>I want to test them with readers.</p>
+            <p>You can tell me what you think in the comments of the full issue.</p>
+          </div>
+        </div>
+      </header>
+
+      <h2 class="list-title">Easy Read issues</h2>
+      <ol class="issues" reversed start={reads[reads.length - 1]?.issue}>
+        {reads.map((er) => (
+          <li>
+            <article class="issue" aria-labelledby={`er-${er.issue}`}>
+              <img src={square(er.issue)} srcset={`${square(er.issue, true)} 320w, ${square(er.issue)} 640w`} sizes={SIZES} alt="" width="640" height="640" loading="lazy" decoding="async" />
+              <div class="text">
+                <p class="meta"><time datetime={er.issueData.date}>{formatDate(er.issueData.date)}</time></p>
+                <h3 id={`er-${er.issue}`}><a href={`/notes/${er.issue}/easy-read/`}>Easy Read: Notes # {er.issue}</a></h3>
+                <p class="desc">{er.issueData.title}</p>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</Base>
+<style>
+  .page { padding-top: 2.5rem; }
+  .intro { display: flex; gap: 1.25rem; align-items: flex-start; margin-top: 1.5rem; font-size: var(--step-1); line-height: 1.5; }
+  .intro p { margin: 0 0 0.6rem; }
+  .intro .icon { flex: none; width: 4.5rem; color: var(--notebook); }
+  .intro .icon :global(svg) { width: 100%; height: auto; display: block; }
+  .list-title { margin-top: 2.5rem; }
+  .issues { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 40.01rem) { .issues { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 64rem) { .issues { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .issues li + li { margin-top: 0; }
+  .issue { position: relative; height: 100%; display: flex; flex-direction: column; background: #fff; border: 2px solid var(--rule); border-radius: 10px; overflow: hidden; }
+  .issue:hover { border-color: var(--notebook); }
+  .issue img { display: block; width: 100%; height: auto; aspect-ratio: 1; background: #2d0a72; }
+  .text { padding: 1rem 1.15rem 1.2rem; }
+  .meta { margin: 0 0 0.35rem; font-size: var(--step--1); color: var(--ink-soft); }
+  .issue h3 { font-size: 1.15rem; line-height: 1.3; margin: 0 0 0.5rem; }
+  .issue h3 a { color: var(--ink); }
+  .issue h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  .issue:focus-within { outline: 3px solid var(--notebook); outline-offset: 2px; }
+  .issue h3 a:hover { color: var(--notebook); }
+  .desc { margin: 0; font-size: 1rem; }
+  @media (max-width: 40rem) {
+    .intro { font-size: var(--step-0); }
+    .intro .icon { width: 3.25rem; }
+    .issue { flex-direction: row; align-items: flex-start; }
+    .issue img { width: 6.5rem; flex: none; margin: 1rem 0 1rem 1rem; border-radius: 6px; }
+    .text { padding: 0.9rem 1rem 1rem; }
+  }
+  @media (forced-colors: active) { .issue { border-color: CanvasText; } }
+</style>

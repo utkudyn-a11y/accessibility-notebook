@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getIssues, formatDate } from '../../lib/issues.js';
+import { hasEasyRead } from '../../lib/easy-read.js';
 const issues = getIssues();
 // Square, text-free crop of each cover's drawing (made by scripts/cover-squares.py)
 // Milestone strips between issues: shown just after (below) the issue they belong to
@@ -40,6 +41,7 @@ const SIZES = '(max-width: 40rem) 6.5rem, (max-width: 64rem) 45vw, 21rem';
               <p class="meta"><time datetime={i.date}>{formatDate(i.date)}</time></p>
               <h2 id={`i-${i.number}`}><a href={i.url}>{i.title}</a></h2>
               <p class="desc">{i.description}</p>
+              {hasEasyRead(i.number) && <p class="er"><a href={`/notes/${i.number}/easy-read/`}>Easy Read version</a></p>}
             </div>
           </article>
         </li>
@@ -79,6 +81,7 @@ const SIZES = '(max-width: 40rem) 6.5rem, (max-width: 64rem) 45vw, 21rem';
   .issue:focus-within { outline: 3px solid var(--notebook); outline-offset: 2px; }
   .issue h2 a:hover { color: var(--notebook); }
   .desc { margin: 0; font-size: 1rem; }
+  .er { margin: 0.6rem 0 0; font-size: var(--step--1); font-weight: 800; position: relative; z-index: 2; }
   /* phones: the square sits beside the text */
   @media (max-width: 40rem) {
     .issue { flex-direction: row; align-items: flex-start; }
