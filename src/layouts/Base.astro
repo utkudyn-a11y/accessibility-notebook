@@ -78,6 +78,18 @@ const ld = jsonLd ?? {
         } catch (e) {}
       })();
     </script>
+    <script is:inline>
+      // Cookie banner: decide before the first paint whether it is shown, so the page does not jump when it appears.
+      // Same rule as getConsent() in src/scripts/consent.ts (key 'an-consent', version 1, 12 months).
+      (function () {
+        var ask = true;
+        try {
+          var c = JSON.parse(localStorage.getItem('an-consent') || 'null');
+          if (c && (c.v === 'yes' || c.v === 'no') && c.ver === 1 && Date.now() - c.t <= 365 * 24 * 60 * 60 * 1000) ask = false;
+        } catch (e) {}
+        if (ask) document.documentElement.classList.add('ask-consent');
+      })();
+    </script>
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
     {CF_ANALYTICS_TOKEN && (
       <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_ANALYTICS_TOKEN })}></script>
