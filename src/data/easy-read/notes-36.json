@@ -1,0 +1,469 @@
+{
+  "issue": 36,
+  "intro": [
+    {
+      "icon": "c08",
+      "lines": [
+        "My name is Utku.",
+        "I write the Accessibility Notebook.",
+        "The Accessibility Notebook has news about accessibility."
+      ]
+    },
+    {
+      "icon": "c01",
+      "lines": [
+        "**Accessibility** means everyone can use something.",
+        "This includes disabled people."
+      ]
+    },
+    {
+      "icon": "c10",
+      "lines": [
+        "This page is the Easy Read version of Notebook issue number 36.",
+        "Issue number 36 came out on Saturday 26 December 2026.",
+        "This page tells you the main things in the issue.",
+        "It does not tell you everything."
+      ]
+    },
+    {
+      "icon": "c11",
+      "lines": [
+        "I want to test this page with real readers.",
+        "Please tell me what is easy and what is hard to understand."
+      ],
+      "link": {
+        "href": "/notes/36/#comments",
+        "text": "Tell me what you think"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "marko",
+      "title": "My Cat Marko Helps Us Find Lego Pieces",
+      "blocks": [
+        {
+          "icon": "n30",
+          "lines": [
+            "We have a cat.",
+            "His name is Marko.",
+            "He has lived with us for 7 years, since he was born.",
+            "Marko is used to living with people who are partially sighted.",
+            "**Partially sighted** means you can see, but not very well."
+          ]
+        },
+        {
+          "icon": "c08",
+          "lines": [
+            "Marko brings us his toys, so we can throw them for him.",
+            "Sometimes we cannot see the toy.",
+            "Then Marko hits the toy with his paw."
+          ]
+        },
+        {
+          "icon": "n31",
+          "lines": [
+            "My wife started to build new Lego sets.",
+            "Lego sets have many small pieces.",
+            "Sometimes a piece falls on the floor.",
+            "It is very hard for us to find it."
+          ]
+        },
+        {
+          "icon": "n30",
+          "lines": [
+            "But Marko is very good at finding the pieces.",
+            "So we wake him up and bring him to the living room.",
+            "We give Marko food, and he finds Lego pieces for us."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessibe",
+      "title": "Companies Can Get Their Money Back After A False Promise",
+      "blocks": [
+        {
+          "icon": "c03",
+          "lines": [
+            "**accessiBe** is a company.",
+            "It sells a **widget** for websites.",
+            "A widget is a small program that you add to a website."
+          ]
+        },
+        {
+          "icon": "c13",
+          "lines": [
+            "The accessiBe widget uses AI.",
+            "**AI** is a computer program.",
+            "It can answer questions and describe pictures.",
+            "accessiBe said its widget can make any website follow the accessibility rules.",
+            "But this was not true."
+          ]
+        },
+        {
+          "icon": "n11",
+          "lines": [
+            "The **Federal Trade Commission** is a part of the government of the United States.",
+            "It said that accessiBe must pay a lot of money."
+          ]
+        },
+        {
+          "icon": "n32",
+          "lines": [
+            "Now we know what happens to this money.",
+            "It goes to companies that used the widget and were harmed by it.",
+            "These companies can ask for their money online."
+          ]
+        },
+        {
+          "icon": "c08",
+          "lines": [
+            "accessiBe did something wrong.",
+            "It is right that accessiBe has to pay.",
+            "But I also have a question.",
+            "Some companies bought the widget without an accessibility check.",
+            "Are these companies responsible for the harm too?"
+          ]
+        },
+        {
+          "vote": {
+            "question": 1,
+            "over": "What do you think?",
+            "ask": "Who is more responsible?",
+            "options": [
+              "accessiBe, because it told its customers something false",
+              "The companies, because they should have checked",
+              "Both are responsible in the same way"
+            ]
+          }
+        },
+        {
+          "source": {
+            "href": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-announces-claims-process-companies-harmed-accessibes-deceptive-promises-about-its-automated-web",
+            "text": "Read the original news on the Federal Trade Commission website"
+          }
+        }
+      ]
+    },
+    {
+      "id": "userway",
+      "title": "Attackers Used A Widget To Steal Card Details",
+      "blocks": [
+        {
+          "icon": "c03",
+          "lines": [
+            "Companies that sell accessibility widgets often say:",
+            "You only add a small piece of code to your website.",
+            "Then your website is accessible.",
+            "But a widget cannot make a website accessible so easily.",
+            "And a widget can also be dangerous."
+          ]
+        },
+        {
+          "icon": "n33",
+          "lines": [
+            "**UserWay** is another accessibility widget.",
+            "Attackers added harmful code to it.",
+            "This code steals your card details when you pay on a website."
+          ]
+        },
+        {
+          "icon": "c07",
+          "lines": [
+            "Very many websites use the UserWay widget.",
+            "The attack may have harmed these websites.",
+            "Luckily, the attack was found and stopped on the same day."
+          ]
+        },
+        {
+          "icon": "c08",
+          "lines": [
+            "It is good to know about this danger."
+          ]
+        },
+        {
+          "source": {
+            "href": "https://sourcedefense.com/resources/300000-websites-trusted-one-widget-an-attacker-turned-it-into-a-card-skimmer/",
+            "text": "Read the original article on Source Defense"
+          }
+        }
+      ]
+    },
+    {
+      "id": "older-people",
+      "title": "Many Websites Are Hard To Use For Older People",
+      "blocks": [
+        {
+          "icon": "n04",
+          "lines": [
+            "There is a new study from Norway.",
+            "It is about older people and websites and apps."
+          ]
+        },
+        {
+          "icon": "c05",
+          "lines": [
+            "In Norway, the law says websites must be accessible.",
+            "But older people can still find these websites hard to use.",
+            "Following the accessibility rules is not always enough."
+          ]
+        },
+        {
+          "icon": "n34",
+          "lines": [
+            "Older people often have these problems:"
+          ],
+          "list": [
+            "It is hard to find your way on the website.",
+            "Messages are full of technical words.",
+            "You need a code from your phone to log in.",
+            "You do not have enough time to finish."
+          ]
+        },
+        {
+          "icon": "c07",
+          "lines": [
+            "New websites and apps can be more complicated.",
+            "Some have many moving pictures.",
+            "This can make them even harder to use."
+          ]
+        },
+        {
+          "source": {
+            "href": "https://www.pensionpolicyinternational.com/norway-older-adults-struggle-to-use-basic-digital-services-even-though-the-law-mandates-accessibility/",
+            "text": "Read the original news on Pension Policy International"
+          }
+        }
+      ]
+    },
+    {
+      "id": "articles",
+      "title": "3 Articles I Like",
+      "blocks": [
+        {
+          "heading": "Article 1: Can A Score Tell You If A Text Is Easy To Read?"
+        },
+        {
+          "icon": "n02",
+          "lines": [
+            "Some tools give your text a score.",
+            "The score should tell you how easy the text is to read.",
+            "Most of these tools count the words and the parts of words."
+          ]
+        },
+        {
+          "icon": "c11",
+          "lines": [
+            "Geri Reid wrote about these scores.",
+            "The scores can help you find long sentences and hard words.",
+            "But a score cannot tell you if someone understands your text."
+          ]
+        },
+        {
+          "icon": "c15",
+          "lines": [
+            "I write Easy Read texts, like this page.",
+            "I follow the Easy Read rules from **Inclusion Europe**.",
+            "Inclusion Europe is a group of people with intellectual disabilities and their families.",
+            "I do not use a score for my texts."
+          ]
+        },
+        {
+          "source": {
+            "href": "https://gerireid.com/blog/do-readability-scores-measure-readability/",
+            "text": "Read article 1 on Geri Reid’s website"
+          }
+        },
+        {
+          "heading": "Article 2: Using A Computer With Your Voice"
+        },
+        {
+          "icon": "n35",
+          "lines": [
+            "**Skydive** is a new AI program from the company OpenAI.",
+            "You tell Skydive what you want in your own words.",
+            "Then Skydive uses your computer for you."
+          ]
+        },
+        {
+          "icon": "c02",
+          "lines": [
+            "Blake Watson wrote about Skydive.",
+            "Blake Watson has very weak muscles.",
+            "So it is hard for Blake Watson to use a mouse or a keyboard.",
+            "Using your voice is a great way to use a computer."
+          ]
+        },
+        {
+          "icon": "c08",
+          "lines": [
+            "With Skydive, you do not have to learn fixed commands.",
+            "I think this is a very big change.",
+            "But there are some worries about safety and private information."
+          ]
+        },
+        {
+          "source": {
+            "href": "https://blakewatson.com/journal/skydive-a-glimpse-of-how-i-want-to-use-my-computer/",
+            "text": "Read article 2 on Blake Watson’s website"
+          }
+        },
+        {
+          "heading": "Article 3: Which Problem Should You Fix First?"
+        },
+        {
+          "icon": "n36",
+          "lines": [
+            "Teams that make websites have many tasks.",
+            "They have to choose what to do first.",
+            "Some teams give each task points.",
+            "They do the tasks with the most points first."
+          ]
+        },
+        {
+          "icon": "c07",
+          "lines": [
+            "But sometimes a small change to the design gets more points.",
+            "Then big safety or accessibility problems have to wait."
+          ]
+        },
+        {
+          "icon": "c06",
+          "lines": [
+            "Karl Groves has an idea to make this better.",
+            "Safety problems and accessibility problems get extra points.",
+            "So teams fix them earlier.",
+            "Emergencies do not need points.",
+            "They have their own rule."
+          ]
+        },
+        {
+          "source": {
+            "href": "https://afixt.com/bugs-first-mostly-a-weighted-rice-model-for-issue-priority/",
+            "text": "Read article 3 on AFixt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "skydive",
+      "title": "I Tried Skydive",
+      "blocks": [
+        {
+          "icon": "n35",
+          "lines": [
+            "I tried Skydive on a friend’s computer.",
+            "I opened a website.",
+            "I asked Skydive to check the **contrast** on it.",
+            "Contrast is the difference between 2 colours.",
+            "Text with low contrast is hard to read."
+          ]
+        },
+        {
+          "icon": "c06",
+          "lines": [
+            "My friend’s computer did not have a tool to check contrast.",
+            "So Skydive found a tool on the internet.",
+            "It checked the colours on the website.",
+            "Then it sent me a message about the mistake it found.",
+            "Everything went very well."
+          ]
+        },
+        {
+          "icon": "c07",
+          "lines": [
+            "But there is one problem.",
+            "Skydive shows its actions and questions as text on the screen.",
+            "This text is too small for me.",
+            "I had a friend with me who can see well."
+          ]
+        },
+        {
+          "icon": "n21",
+          "lines": [
+            "A **magnifier** makes things on the screen bigger.",
+            "I was not sure if I could use a magnifier with Skydive.",
+            "I also think Skydive cannot read this text out loud yet."
+          ]
+        },
+        {
+          "icon": "c08",
+          "lines": [
+            "So right now, Skydive does not seem to work for blind people.",
+            "It does not seem to work for partially sighted people either.",
+            "But I still think it is great."
+          ],
+          "link": {
+            "href": "/in-detail/a-skydive-demo-an-accessibility-test-from-a-partially-sighted-perspective/",
+            "text": "Read the full article about my test",
+            "notEasyRead": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "do",
+      "title": "What Can You Do?",
+      "blocks": [
+        {
+          "icon": "c15",
+          "lines": [
+            "Do you write texts for other people?",
+            "Then you can make this promise:",
+            "“I will test my content with real readers, not only with a readability score.”",
+            "A **readability score** is the score from article 1."
+          ],
+          "link": {
+            "href": "/take-action/",
+            "text": "Make a promise on the Take Action page",
+            "notEasyRead": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "title": "Tell Me What You Think",
+      "blocks": [
+        {
+          "icon": "c11",
+          "lines": [
+            "I want to test this page with real readers.",
+            "Please tell me what is easy and what is hard to understand."
+          ],
+          "link": {
+            "href": "/notes/36/#comments",
+            "text": "Tell me what you think"
+          }
+        },
+        {
+          "icon": "c10",
+          "lines": [
+            "Do you want to read more?"
+          ],
+          "link": {
+            "href": "/notes/36/",
+            "text": "Read the full version of issue number 36",
+            "notEasyRead": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "title": "About This Page",
+      "menu": false,
+      "blocks": [
+        {
+          "icon": "c08",
+          "lines": [
+            "I wrote this page.",
+            "An AI program helped me with the first version.",
+            "I checked every sentence."
+          ]
+        }
+      ]
+    }
+  ]
+}

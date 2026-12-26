@@ -313,6 +313,49 @@ const ICONS = {
     d.rect(14, 8, 72, 50); d.poly([[18, 54], [40, 28], [56, 46], [66, 36], [82, 54]]); d.circle(70, 22, 6);
     d.line(14, 72, 86, 72); d.line(14, 86, 64, 86);
   },
+  // Added for Notes # 36
+  'n30-cat': (d) => {
+    // A sitting cat, seen from the front
+    d.poly([[30, 24], [28, 6], [42, 14]]); d.poly([[58, 14], [72, 6], [70, 24]]);
+    d.ellipse(50, 28, 44, 34);
+    d.dot(42, 26); d.dot(58, 26); d.path('M44,35 Q47,39 50,35 Q53,39 56,35', { strokeWidth: 3 });
+    d.path('M36,42 Q22,64 26,92 H74 Q78,64 64,42');
+    d.line(43, 66, 43, 92); d.line(57, 66, 57, 92);
+    d.path('M75,88 Q96,86 90,62');
+  },
+  'n31-toy-brick': (d) => {
+    // A toy building brick with 2 studs, and a small loose piece
+    d.rect(8, 36, 60, 34); d.rect(16, 24, 16, 12); d.rect(44, 24, 16, 12);
+    d.rect(70, 74, 22, 16); d.rect(76, 67, 10, 7);
+  },
+  'n32-money-back': (d) => {
+    // A banknote with an arrow that turns back
+    d.rect(10, 48, 80, 40); d.circle(50, 68, 10); d.dot(22, 68, 3); d.dot(78, 68, 3);
+    d.path('M80,38 Q76,14 50,14 Q30,14 22,32'); d.poly([[17, 16], [21, 34], [39, 28]]);
+  },
+  'n33-stolen-card': (d) => {
+    // A payment card on a fishing hook
+    d.rect(8, 38, 72, 50); d.line(8, 56, 80, 56, { strokeWidth: 7 }); d.line(18, 74, 42, 74);
+    d.path('M90,4 V22 Q90,38 76,38 Q62,38 62,22'); d.poly([[62, 22], [70, 29]]);
+  },
+  'n34-older-person': (d) => {
+    // A person with a walking stick in front of a phone
+    d.fig(28, 20, 6.5, { arms: [[[0, 1.5], [-1.6, 5.2]], [[0, 1.5], [2.4, 4.6]]], legs: [[[0, 5.75], [-1.3, 10.5]], [[0, 5.75], [1.1, 10.5]]] });
+    d.line(44, 50, 44, 88); d.path('M44,50 Q44,44 38,46');
+    d.rect(60, 22, 30, 54); d.line(67, 36, 83, 36); d.line(67, 48, 83, 48); d.circle(75, 66, 3);
+  },
+  'n35-voice-computer': (d) => {
+    // A figure that talks to a computer
+    d.fig(18, 38, 5.5, STAND);
+    d.path('M30,32 Q34,38 30,44', { strokeWidth: 3.4 }); d.path('M37,26 Q44,38 37,50', { strokeWidth: 3.4 });
+    d.rect(50, 22, 44, 34); d.line(72, 56, 72, 70); d.line(58, 71, 86, 71);
+    d.path('M64,30 L64,48 L69,43 L77,43 Z', { roughness: 0.3, strokeWidth: 3 });
+  },
+  'n36-what-first': (d) => {
+    // A list of tasks with an arrow that moves one task to the top
+    d.rect(8, 12, 56, 18); d.rect(8, 42, 56, 18); d.rect(8, 72, 56, 18);
+    d.path('M70,81 Q90,81 90,50 Q90,21 72,21'); d.poly([[81, 12], [71, 21], [81, 30]]);
+  },
 };
 
 const OUT = 'src/assets/easy-read-icons';
