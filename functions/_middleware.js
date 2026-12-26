@@ -7,6 +7,6 @@ export async function onRequest(context) {
   res.headers.set('X-Frame-Options', 'DENY');
   res.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
-  res.headers.set('Strict-Transport-Security', 'max-age=31536000');
+  res.headers.set('Strict-Transport-Security', 'max-age=604800');
   return res;
 }
