@@ -216,11 +216,11 @@ const ROLE_FIG = {
   };
 
   // New Year design: a white, ruled notebook page with purple details.
-  // A stickperson in a party hat stands on the first line and holds up a string of lights.
-  type NY = { title: number; titleY: number; titleLh: number; head: number; L: number; fig: number; figX: number; item: number; lh: number; foot: number; footY: number; cord: number; bulb: number };
+  // A string of lights hangs across the top; a stickperson in a party hat stands on the first line below it.
+  type NY = { title: number; titleY: number; titleLh: number; head: number; L: number; fig: number; figX: number; item: number; lh: number; foot: number; footY: number; cord: number; sag: number; bulb: number };
   const NEW_YEAR: Record<string, NY> = {
-    post: { title: 68, titleY: 242, titleLh: 74, head: 420, L: 160, fig: 0.68, figX: 870, item: 34, lh: 48, foot: 27, footY: 1000, cord: 50, bulb: 9 },
-    story: { title: 104, titleY: 530, titleLh: 112, head: 790, L: 170, fig: 1, figX: 890, item: 50, lh: 72, foot: 34, footY: 1680, cord: 250, bulb: 12 },
+    post: { title: 68, titleY: 242, titleLh: 74, head: 420, L: 160, fig: 0.58, figX: 870, item: 34, lh: 48, foot: 27, footY: 1000, cord: 35, sag: 50, bulb: 9 },
+    story: { title: 104, titleY: 530, titleLh: 112, head: 790, L: 170, fig: 0.86, figX: 890, item: 50, lh: 72, foot: 34, footY: 1680, cord: 235, sag: 70, bulb: 12 },
   };
   let nyFigP: Promise<HTMLImageElement> | null = null;
 
@@ -260,28 +260,22 @@ const ROLE_FIG = {
     x.lineWidth = 4;
     x.beginPath(); x.moveTo(0, n.head); x.lineTo(W, n.head); x.stroke();
 
-    // stickperson: hands at (7, 94) and (253, 94), feet at y 510 in the 260 x 516 drawing
+    // stickperson: feet at y 510 in the 260 x 516 drawing
     const fx = n.figX - 130 * n.fig;
     const fy = n.head - 512 * n.fig;
     x.drawImage(fig, fx, fy, 260 * n.fig, 516 * n.fig);
-    const handY = fy + 94 * n.fig;
 
-    // string of lights, from each hand to the edge of the page
-    const cord = (x0: number, y0: number, x1: number, y1: number, sag: number, bulbs: number) => {
-      const mx = (x0 + x1) / 2, my = (y0 + y1) / 2 + sag;
-      x.strokeStyle = PURPLE;
-      x.lineWidth = n.bulb * 0.35;
-      x.beginPath(); x.moveTo(x0, y0); x.quadraticCurveTo(mx, my, x1, y1); x.stroke();
-      for (let i = 0; i < bulbs; i++) {
-        const t = (i + 0.5) / bulbs;
-        const bx = (1 - t) ** 2 * x0 + 2 * t * (1 - t) * mx + t * t * x1;
-        const by = (1 - t) ** 2 * y0 + 2 * t * (1 - t) * my + t * t * y1;
-        x.fillStyle = i % 2 ? '#a58bdc' : PURPLE;
-        x.beginPath(); x.ellipse(bx, by + n.bulb * 1.5, n.bulb, n.bulb * 1.4, 0, 0, Math.PI * 2); x.fill();
-      }
-    };
-    cord(-10, n.cord, fx + 7 * n.fig, handY, 30, 9);
-    cord(fx + 253 * n.fig, handY, W + 10, n.cord, 24, 2);
+    // string of lights: one unbroken cord from edge to edge, above the stickperson
+    const cordY = (t: number) => n.cord + 4 * t * (1 - t) * n.sag;
+    x.strokeStyle = PURPLE;
+    x.lineWidth = n.bulb * 0.35;
+    x.beginPath(); x.moveTo(0, n.cord); x.quadraticCurveTo(W / 2, n.cord + 2 * n.sag, W, n.cord); x.stroke();
+    const BULBS = 12;
+    for (let i = 0; i < BULBS; i++) {
+      const t = (i + 0.5) / BULBS;
+      x.fillStyle = i % 2 ? '#a58bdc' : PURPLE;
+      x.beginPath(); x.ellipse(t * W, cordY(t) + n.bulb * 1.5, n.bulb, n.bulb * 1.4, 0, 0, Math.PI * 2); x.fill();
+    }
 
     // title
     x.fillStyle = PURPLE;
