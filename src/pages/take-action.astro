@@ -58,12 +58,17 @@ const ROLE_FIG = {
 
       <aside class="preview" aria-labelledby="card-title">
         <h2 id="card-title" class="ptitle">Your card</h2>
+        <fieldset class="formats designs">
+          <legend>Choose a design</legend>
+          <label><input type="radio" name="design" value="newyear" checked /> <span>New Year 2027</span></label>
+          <label><input type="radio" name="design" value="classic" /> <span>Classic</span></label>
+        </fieldset>
         <fieldset class="formats">
           <legend>Where will you share it?</legend>
           <label><input type="radio" name="format" value="post" checked /> <span>Post <span class="dim">LinkedIn or Instagram · 1080 × 1080 px</span></span></label>
           <label><input type="radio" name="format" value="story" /> <span>Story <span class="dim">Instagram, Facebook or WhatsApp · 1080 × 1920 px</span></span></label>
         </fieldset>
-        <div class="frame" data-format="post">
+        <div class="frame" data-format="post" data-design="newyear">
           <img class="card-img" alt="Your card. Pick at least one action to fill it." width="1080" height="1080" />
         </div>
         <div class="btns" hidden>
@@ -97,6 +102,8 @@ const ROLE_FIG = {
   const shareBtn = layout.querySelector<HTMLButtonElement>('.share')!;
   const liLink = layout.querySelector<HTMLElement>('.linkedin')!;
   const radios = [...layout.querySelectorAll<HTMLInputElement>('input[name="format"]')];
+  const designs = [...layout.querySelectorAll<HTMLInputElement>('input[name="design"]')];
+  const isNewYear = () => designs.find((r) => r.checked)!.value === 'newyear';
   let chosen: HTMLInputElement[] = [];
 
   // Card formats. Story keeps its content inside the stories' safe area (about 250 px top and bottom).
@@ -111,7 +118,7 @@ const ROLE_FIG = {
 
   const sentence = (t: string) => (/[.!?]$/.test(t) ? t : `${t}.`);
   const altText = () =>
-    `My accessibility actions from Accessibility Notebook: ${chosen.map((b, i) => `${i + 1}. ${sentence(b.dataset.text!)}`).join(' ')} Take yours at accessibilitynotebook.com/take-action`;
+    `My ${isNewYear() ? '2027 ' : ''}accessibility actions from Accessibility Notebook: ${chosen.map((b, i) => `${i + 1}. ${sentence(b.dataset.text!)}`).join(' ')} Take yours at accessibilitynotebook.com/take-action`;
 
   // ---- Card image drawn on a canvas; the preview shows the same image ----
   const loadImg = (src: string) => new Promise<HTMLImageElement>((ok, err) => { const i = new Image(); i.onload = () => ok(i); i.onerror = err; i.src = src; });
@@ -140,8 +147,8 @@ const ROLE_FIG = {
   const FONT = '"Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif';
   let logoP: Promise<HTMLImageElement> | null = null;
 
-  // Every text on the card is white.
-  const drawCard = async (f: Fmt) => {
+  // Classic design: every text on the card is white.
+  const drawClassic = async (f: Fmt) => {
     await Promise.all(['400 26px', '700 34px', '800 64px'].map((s) => document.fonts.load(`${s} ${FONT}`).catch(() => null)));
     const logo = await (logoP ||= loadImg('/logo.png'));
     const { W, H } = f;
@@ -208,12 +215,124 @@ const ROLE_FIG = {
     return new Promise<Blob>((ok) => c.toBlob((bl) => ok(bl!), 'image/png'));
   };
 
+  // New Year design: a white, ruled notebook page with purple details.
+  // A stickperson in a party hat stands on the first line and holds up a string of lights.
+  type NY = { title: number; titleY: number; titleLh: number; head: number; L: number; fig: number; figX: number; item: number; lh: number; foot: number; footY: number; cord: number; bulb: number };
+  const NEW_YEAR: Record<string, NY> = {
+    post: { title: 68, titleY: 242, titleLh: 74, head: 420, L: 160, fig: 0.68, figX: 870, item: 34, lh: 48, foot: 27, footY: 1000, cord: 50, bulb: 9 },
+    story: { title: 104, titleY: 530, titleLh: 112, head: 790, L: 170, fig: 1, figX: 890, item: 50, lh: 72, foot: 34, footY: 1680, cord: 250, bulb: 12 },
+  };
+  let nyFigP: Promise<HTMLImageElement> | null = null;
+
+  const drawNewYear = async (f: Fmt) => {
+    await Promise.all(['400 26px', '700 34px', '800 64px'].map((s) => document.fonts.load(`${s} ${FONT}`).catch(() => null)));
+    const [logo, fig] = await Promise.all([(logoP ||= loadImg('/logo.png')), (nyFigP ||= loadImg('/images/figures/ta-newyear.svg'))]);
+    const n = NEW_YEAR[f.name];
+    const { W, H } = f;
+    const { L } = n;
+    const PURPLE = '#2d0a72';
+    const maxW = W - L - 70;
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const x = c.getContext('2d')!;
+    x.fillStyle = '#ffffff';
+    x.fillRect(0, 0, W, H);
+
+    // The text sits on the ruling, so long actions make the lines a little closer instead of running into the footer.
+    let k = 1;
+    const rows = (k: number) => {
+      x.font = `700 ${Math.round(n.item * k)}px ${FONT}`;
+      return chosen.map((b) => wrap(x, sentence(b.dataset.text!), maxW));
+    };
+    const used = (k: number) => rows(k).reduce((a, l) => a + l.length + 1, 0) * n.lh * k;
+    while (k > 0.7 && n.head + used(k) > n.footY - n.lh * 1.6) k -= 0.02;
+    const item = Math.round(n.item * k);
+    const lh = Math.round(n.lh * k);
+    const lift = Math.round(lh * 0.2); // space between the text and the line under it
+
+    // ruling and margin line
+    x.lineWidth = 2;
+    x.strokeStyle = '#d9cff3';
+    for (let y = n.head + lh; y < H; y += lh) { x.beginPath(); x.moveTo(0, y); x.lineTo(W, y); x.stroke(); }
+    x.strokeStyle = '#a58bdc';
+    x.beginPath(); x.moveTo(L - 28, 0); x.lineTo(L - 28, H); x.stroke();
+    x.strokeStyle = PURPLE;
+    x.lineWidth = 4;
+    x.beginPath(); x.moveTo(0, n.head); x.lineTo(W, n.head); x.stroke();
+
+    // stickperson: hands at (7, 94) and (253, 94), feet at y 510 in the 260 x 516 drawing
+    const fx = n.figX - 130 * n.fig;
+    const fy = n.head - 512 * n.fig;
+    x.drawImage(fig, fx, fy, 260 * n.fig, 516 * n.fig);
+    const handY = fy + 94 * n.fig;
+
+    // string of lights, from each hand to the edge of the page
+    const cord = (x0: number, y0: number, x1: number, y1: number, sag: number, bulbs: number) => {
+      const mx = (x0 + x1) / 2, my = (y0 + y1) / 2 + sag;
+      x.strokeStyle = PURPLE;
+      x.lineWidth = n.bulb * 0.35;
+      x.beginPath(); x.moveTo(x0, y0); x.quadraticCurveTo(mx, my, x1, y1); x.stroke();
+      for (let i = 0; i < bulbs; i++) {
+        const t = (i + 0.5) / bulbs;
+        const bx = (1 - t) ** 2 * x0 + 2 * t * (1 - t) * mx + t * t * x1;
+        const by = (1 - t) ** 2 * y0 + 2 * t * (1 - t) * my + t * t * y1;
+        x.fillStyle = i % 2 ? '#a58bdc' : PURPLE;
+        x.beginPath(); x.ellipse(bx, by + n.bulb * 1.5, n.bulb, n.bulb * 1.4, 0, 0, Math.PI * 2); x.fill();
+      }
+    };
+    cord(-10, n.cord, fx + 7 * n.fig, handY, 30, 9);
+    cord(fx + 253 * n.fig, handY, W + 10, n.cord, 24, 2);
+
+    // title
+    x.fillStyle = PURPLE;
+    x.font = `800 ${n.title}px ${FONT}`;
+    ['My 2027', 'Accessibility', 'Actions'].forEach((t, i) => x.fillText(t, L, n.titleY + i * n.titleLh));
+
+    // actions, with their numbers in the margin
+    let y = n.head + lh * 2;
+    if (!chosen.length) {
+      x.font = `400 ${item}px ${FONT}`;
+      x.fillText('Pick up to three actions.', L, y - lift);
+    }
+    const r = Math.round(item * 0.65);
+    rows(k).forEach((lines, i) => {
+      const nx = (L - 28) / 2, ny = y - lift - Math.round(item * 0.35);
+      x.fillStyle = PURPLE;
+      x.beginPath(); x.arc(nx, ny, r, 0, Math.PI * 2); x.fill();
+      x.fillStyle = '#ffffff';
+      x.font = `800 ${Math.round(item * 0.76)}px ${FONT}`;
+      x.textAlign = 'center';
+      x.fillText(String(i + 1), nx, ny + Math.round(item * 0.26));
+      x.textAlign = 'left';
+      x.fillStyle = '#1c1530';
+      x.font = `700 ${item}px ${FONT}`;
+      for (const line of lines) { x.fillText(line, L, y - lift); y += lh; }
+      y += lh;
+    });
+
+    // footer, on the line nearest to its place; logo in the margin
+    const fyy = n.head + Math.round((n.footY - n.head) / lh) * lh - lift;
+    const lg = Math.round(n.foot * 2.6);
+    x.drawImage(logo, (L - 28 - lg) / 2, fyy - n.foot * 0.35 - lg / 2, lg, (logo.height / logo.width) * lg);
+    x.fillStyle = PURPLE;
+    x.font = `400 ${n.foot}px ${FONT}`;
+    const lead = 'Take yours at ';
+    x.fillText(lead, L, fyy);
+    const leadW = x.measureText(lead).width;
+    x.font = `800 ${n.foot}px ${FONT}`;
+    x.fillText('accessibilitynotebook.com/take-action', L + leadW, fyy);
+    return new Promise<Blob>((ok) => c.toBlob((bl) => ok(bl!), 'image/png'));
+  };
+  const drawCard = (f: Fmt) => (isNewYear() ? drawNewYear(f) : drawClassic(f));
+  const fileName = () => (isNewYear() ? fmt.file.replace('my-', 'my-2027-') : fmt.file);
+
   let previewUrl = '';
   let pending = 0;
   const render = async () => {
     const ticket = ++pending;
     const f = fmt;
     const key = radios.find((r) => r.checked)!.value;
+    const design = designs.find((r) => r.checked)!.value;
     const url = URL.createObjectURL(await drawCard(f));
     // decode first, then swap image, size and frame together so the preview never jumps
     const next = new Image();
@@ -225,6 +344,7 @@ const ROLE_FIG = {
     img.src = url;
     img.width = f.W; img.height = f.H;
     frame.dataset.format = key;
+    frame.dataset.design = design;
   };
 
   const update = () => {
@@ -259,17 +379,18 @@ const ROLE_FIG = {
     });
   }
   for (const r of radios) r.addEventListener('change', () => { fmt = FORMATS[r.value]; update(); });
+  for (const r of designs) r.addEventListener('change', update);
 
   layout.querySelector('.download')!.addEventListener('click', async () => {
     const blob = await drawCard(fmt);
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = fmt.file;
+    a.download = fileName();
     document.body.append(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    status.textContent = `Your ${fmt.name} card was downloaded as ${fmt.file}.`;
+    status.textContent = `Your ${fmt.name} card was downloaded as ${fileName()}.`;
   });
 
   // Native share sheet (mostly phones, where Instagram and LinkedIn appear) when it can share an image file.
@@ -277,7 +398,7 @@ const ROLE_FIG = {
   if (navigator.canShare && navigator.canShare({ files: [probe] })) {
     shareBtn.hidden = false;
     shareBtn.addEventListener('click', async () => {
-      const file = new File([await drawCard(fmt)], fmt.file, { type: 'image/png' });
+      const file = new File([await drawCard(fmt)], fileName(), { type: 'image/png' });
       try {
         await navigator.share({ files: [file], text: `${altText()}` });
       } catch { /* the reader closed the share sheet */ }
@@ -336,6 +457,7 @@ const ROLE_FIG = {
   .ptitle { font-size: 1.15rem; margin: 0 0 0.6rem; }
   .formats { border: 0; padding: 0; margin: 0 0 1rem; min-width: 0; display: grid; gap: 0.4rem; }
   .formats legend { font-weight: 800; padding: 0; margin-bottom: 0.5rem; }
+  .designs { grid-template-columns: 1fr 1fr; }
   .formats label { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0.35rem 0.8rem; border: 2px solid var(--rule); border-radius: 8px; background: #fff; font-weight: 700; cursor: pointer; }
   .formats label:has(input:checked) { border-color: var(--notebook); background: var(--tint); }
   .formats label:has(input:focus-visible) { outline: 3px solid var(--notebook); outline-offset: 2px; }
@@ -345,6 +467,7 @@ const ROLE_FIG = {
   .dim { font-weight: 400; color: var(--ink-soft); font-size: var(--step--1); }
   .frame { background: var(--tint); border-radius: 14px; padding: 0.75rem; display: grid; place-items: center; }
   .card-img { display: block; width: min(100%, 26rem); height: auto; aspect-ratio: 1; border-radius: 10px; background: #2d0a72; }
+  .frame[data-design='newyear'] .card-img { background: #fff; }
   .frame[data-format='story'] .card-img { width: min(70%, 16rem); aspect-ratio: 9 / 16; }
   .btns { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
   .btns[hidden], .tip[hidden], .alt[hidden], .btns .share[hidden], .btns .linkedin[hidden] { display: none; }
