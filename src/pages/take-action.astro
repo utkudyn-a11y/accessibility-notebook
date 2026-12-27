@@ -133,6 +133,11 @@ const ROLE_FIG = {
     x.fillRect(0, 0, w, h);
     return c;
   };
+  // canvas.toBlob sometimes never calls back in Chromium, which left the old card in the preview; toDataURL always returns.
+  const toPng = (c: HTMLCanvasElement) => {
+    const bytes = Uint8Array.from(atob(c.toDataURL('image/png').split(',')[1]), (ch) => ch.charCodeAt(0));
+    return new Blob([bytes], { type: 'image/png' });
+  };
   const wrap = (x: CanvasRenderingContext2D, text: string, maxW: number) => {
     const words = text.split(' ');
     const lines: string[] = [];
@@ -212,7 +217,7 @@ const ROLE_FIG = {
     const leadW = x.measureText(lead).width;
     x.font = `800 ${f.foot}px ${FONT}`;
     x.fillText('accessibilitynotebook.com/take-action', L + leadW, f.footY);
-    return new Promise<Blob>((ok) => c.toBlob((bl) => ok(bl!), 'image/png'));
+    return toPng(c);
   };
 
   // New Year design: a white, ruled notebook page with purple details.
@@ -315,7 +320,7 @@ const ROLE_FIG = {
     const leadW = x.measureText(lead).width;
     x.font = `800 ${n.foot}px ${FONT}`;
     x.fillText('accessibilitynotebook.com/take-action', L + leadW, fyy);
-    return new Promise<Blob>((ok) => c.toBlob((bl) => ok(bl!), 'image/png'));
+    return toPng(c);
   };
   const drawCard = (f: Fmt) => (isNewYear() ? drawNewYear(f) : drawClassic(f));
   const fileName = () => (isNewYear() ? fmt.file.replace('my-', 'my-2027-') : fmt.file);
