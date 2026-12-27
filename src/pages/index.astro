@@ -6,15 +6,17 @@ import DiscussionCorner from '../components/DiscussionCorner.astro';
 import OneMinute from '../components/OneMinute.astro';
 import HomeChecklist from '../components/HomeChecklist.astro';
 import { getIssues, render } from '../lib/issues.js';
+import { SITE_TAGLINE } from '../consts.js';
 import aiPolicy from '../content/site/ai-policy.md?raw';
 
 const issues = getIssues();
 const [latest, ...rest] = issues;
 const previous = rest.slice(0, 3);
 ---
-<Base>
+<Base description={SITE_TAGLINE}>
   <div class="wrap home">
     <h1 class="visually-hidden">Accessibility Notebook</h1>
+    <p class="tagline">{SITE_TAGLINE}</p>
     <div class="sheet"><OneMinute issue={latest} first /></div>
 
     <div class="sheet">
@@ -51,6 +53,8 @@ const previous = rest.slice(0, 3);
 
 <style>
   .home { padding-top: 2.5rem; padding-bottom: 1rem; }
+  /* plain ground behind the text, so the dots of the page do not run through the letters */
+  .tagline { width: fit-content; background: #f1edf9; margin: 0 0 1.75rem; font-size: 1.3rem; font-weight: 700; line-height: 1.4; text-wrap: balance; }
   .section-title { font-size: var(--step-1); margin: 3rem 0 1rem; }
   section:first-of-type .section-title { margin-top: 0; }
   .previous { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }

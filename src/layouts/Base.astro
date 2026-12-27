@@ -8,7 +8,7 @@ import CookieConsent from '../components/CookieConsent.astro';
 import font400 from '@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-400-normal.woff2?url';
 import font700 from '@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-700-normal.woff2?url';
 import font800 from '@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-800-normal.woff2?url';
-import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL, AUTHOR, CF_ANALYTICS_TOKEN } from '../consts.js';
+import { SITE_TITLE, SITE_TAGLINE, SITE_DESCRIPTION, SITE_URL, AUTHOR, CF_ANALYTICS_TOKEN } from '../consts.js';
 
 const {
   title,
@@ -32,7 +32,7 @@ const ld = jsonLd ?? {
   '@type': 'WebSite',
   name: SITE_TITLE,
   url: new URL('/', Astro.site ?? SITE_URL).href,
-  description: SITE_DESCRIPTION,
+  description: SITE_TAGLINE,
   author: { '@type': 'Person', name: AUTHOR.name },
 };
 ---
