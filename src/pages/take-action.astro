@@ -221,17 +221,18 @@ const ROLE_FIG = {
   };
 
   // New Year design: a white, ruled notebook page with purple details.
-  // A string of lights hangs across the top; a stickperson in a party hat stands on the first line below it.
-  type NY = { title: number; titleY: number; titleLh: number; head: number; L: number; fig: number; figX: number; item: number; lh: number; foot: number; footY: number; cord: number; sag: number; bulb: number };
+  // A string of lights hangs across the top; a stickperson in a party hat and a decorated pine tree stand on the first line below it.
+  type NY = { title: number; titleY: number; titleLh: number; head: number; L: number; fig: number; figX: number; tree: number; treeX: number; item: number; lh: number; foot: number; footY: number; cord: number; sag: number; bulb: number };
   const NEW_YEAR: Record<string, NY> = {
-    post: { title: 68, titleY: 242, titleLh: 74, head: 420, L: 160, fig: 0.58, figX: 870, item: 34, lh: 48, foot: 27, footY: 1000, cord: 35, sag: 50, bulb: 9 },
-    story: { title: 104, titleY: 530, titleLh: 112, head: 790, L: 170, fig: 0.86, figX: 890, item: 50, lh: 72, foot: 34, footY: 1680, cord: 235, sag: 70, bulb: 12 },
+    post: { title: 68, titleY: 242, titleLh: 74, head: 420, L: 160, fig: 0.56, figX: 735, tree: 0.58, treeX: 935, item: 34, lh: 48, foot: 27, footY: 1000, cord: 35, sag: 50, bulb: 9 },
+    story: { title: 84, titleY: 534, titleLh: 94, head: 750, L: 170, fig: 0.72, figX: 762, tree: 0.74, treeX: 948, item: 50, lh: 72, foot: 34, footY: 1680, cord: 235, sag: 70, bulb: 12 },
   };
   let nyFigP: Promise<HTMLImageElement> | null = null;
+  let treeP: Promise<HTMLImageElement> | null = null;
 
   const drawNewYear = async (f: Fmt) => {
     await Promise.all(['400 26px', '700 34px', '800 64px'].map((s) => document.fonts.load(`${s} ${FONT}`).catch(() => null)));
-    const [logo, fig] = await Promise.all([(logoP ||= loadImg('/logo.png')), (nyFigP ||= loadImg('/images/figures/ta-newyear.svg'))]);
+    const [logo, fig, tree] = await Promise.all([(logoP ||= loadImg('/logo.png')), (nyFigP ||= loadImg('/images/figures/ta-newyear.svg')), (treeP ||= loadImg('/images/figures/ta-tree.svg'))]);
     const n = NEW_YEAR[f.name];
     const { W, H } = f;
     const { L } = n;
@@ -269,6 +270,8 @@ const ROLE_FIG = {
     const fx = n.figX - 130 * n.fig;
     const fy = n.head - 512 * n.fig;
     x.drawImage(fig, fx, fy, 260 * n.fig, 516 * n.fig);
+    // pine tree beside the stickperson: trunk ends at y 506 in the 300 x 512 drawing
+    x.drawImage(tree, n.treeX - 150 * n.tree, n.head - 508 * n.tree, 300 * n.tree, 512 * n.tree);
 
     // string of lights: one unbroken cord from edge to edge, above the stickperson
     const cordY = (t: number) => n.cord + 4 * t * (1 - t) * n.sag;
